@@ -3,7 +3,17 @@ guid: 50f2b12396dead441ad57b1867b1c98b
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ferrio
+    second: {fileID: 2100000, guid: 927cf2abed325cb4baea3e2a72e5a759, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: legno
+    second: {fileID: 2100000, guid: 070a2c9ad6c95f64586569cbbe9a6ece, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
