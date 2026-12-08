@@ -3,7 +3,37 @@ guid: 4aa6ad3b162ceb84482374579297f992
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Colored Glass Old Window.002
+    second: {fileID: 2100000, guid: 11dee4eca27893e4cafd591661a48bd4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.018
+    second: {fileID: 2100000, guid: 032483d70ef64ef48a7e3879d5a74cb4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.019
+    second: {fileID: 2100000, guid: b4111a2c1360ae5499f702674061d1ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.020
+    second: {fileID: 2100000, guid: 4176b4b237013404f8d0034d3cabba8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.021
+    second: {fileID: 2100000, guid: fe44712f03e60b34380a3eea8578195a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WallShort_WallWood
+    second: {fileID: 2100000, guid: 760c7194fdf5cec48a470961779b2950, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
