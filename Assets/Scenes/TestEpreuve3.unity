@@ -489,9 +489,9 @@ GameObject:
   - component: {fileID: 113157376}
   - component: {fileID: 113157375}
   - component: {fileID: 113157374}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (23)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1024,9 +1024,9 @@ GameObject:
   - component: {fileID: 138084036}
   - component: {fileID: 138084035}
   - component: {fileID: 138084034}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (12)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1559,9 +1559,9 @@ GameObject:
   - component: {fileID: 164157011}
   - component: {fileID: 164157010}
   - component: {fileID: 164157009}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (14)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1916,7 +1916,7 @@ GameObject:
   - component: {fileID: 196478022}
   - component: {fileID: 196478021}
   - component: {fileID: 196478020}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlancherSalle1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2421,9 +2421,9 @@ GameObject:
   - component: {fileID: 226225500}
   - component: {fileID: 226225499}
   - component: {fileID: 226225498}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (1)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2764,6 +2764,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &295558808 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a5bcc1a80ccb1c849a9495b0dfb782c9,
+    type: 3}
+  m_PrefabInstance: {fileID: 445771303}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &295558809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295558808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9350380236f1e4c8fc245a1d454b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControleMiniObservatoire
+  BoutCanon: {fileID: 1561854470}
+  layerDecor:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!43 &300253047
 Mesh:
   m_ObjectHideFlags: 0
@@ -3134,9 +3156,9 @@ GameObject:
   - component: {fileID: 383251247}
   - component: {fileID: 383251246}
   - component: {fileID: 383251245}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (18)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3669,9 +3691,9 @@ GameObject:
   - component: {fileID: 399448448}
   - component: {fileID: 399448447}
   - component: {fileID: 399448446}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (22)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4024,9 +4046,9 @@ GameObject:
   - component: {fileID: 406981916}
   - component: {fileID: 406981915}
   - component: {fileID: 406981914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (3)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4422,8 +4444,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3292412398524920116, guid: a5bcc1a80ccb1c849a9495b0dfb782c9,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1561854471}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a5bcc1a80ccb1c849a9495b0dfb782c9,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 295558809}
   m_SourcePrefab: {fileID: 100100000, guid: a5bcc1a80ccb1c849a9495b0dfb782c9, type: 3}
 --- !u!43 &485405673
 Mesh:
@@ -4795,9 +4825,9 @@ GameObject:
   - component: {fileID: 549436936}
   - component: {fileID: 549436935}
   - component: {fileID: 549436934}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (03)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5150,9 +5180,9 @@ GameObject:
   - component: {fileID: 556299448}
   - component: {fileID: 556299447}
   - component: {fileID: 556299446}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: New Game Object (1)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36418,9 +36448,9 @@ GameObject:
   - component: {fileID: 617296221}
   - component: {fileID: 617296220}
   - component: {fileID: 617296219}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (24)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36953,9 +36983,9 @@ GameObject:
   - component: {fileID: 650107315}
   - component: {fileID: 650107314}
   - component: {fileID: 650107313}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (8)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -37407,7 +37437,7 @@ GameObject:
   - component: {fileID: 680711733}
   - component: {fileID: 680711732}
   - component: {fileID: 680711731}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlancherBibliotheque
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38068,9 +38098,9 @@ GameObject:
   - component: {fileID: 717861983}
   - component: {fileID: 717861982}
   - component: {fileID: 717861981}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (16)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38425,9 +38455,9 @@ GameObject:
   - component: {fileID: 729791735}
   - component: {fileID: 729791734}
   - component: {fileID: 729791733}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (10)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -38782,9 +38812,9 @@ GameObject:
   - component: {fileID: 773869247}
   - component: {fileID: 773869246}
   - component: {fileID: 773869245}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (21)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39673,9 +39703,9 @@ GameObject:
   - component: {fileID: 876453457}
   - component: {fileID: 876453456}
   - component: {fileID: 876453455}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40030,9 +40060,9 @@ GameObject:
   - component: {fileID: 897251339}
   - component: {fileID: 897251338}
   - component: {fileID: 897251337}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (05)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40387,9 +40417,9 @@ GameObject:
   - component: {fileID: 950147270}
   - component: {fileID: 950147269}
   - component: {fileID: 950147268}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45879,9 +45909,9 @@ GameObject:
   - component: {fileID: 1026758969}
   - component: {fileID: 1026758968}
   - component: {fileID: 1026758967}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (7)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -46592,9 +46622,9 @@ GameObject:
   - component: {fileID: 1126582586}
   - component: {fileID: 1126582585}
   - component: {fileID: 1126582584}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (11)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47125,9 +47155,9 @@ GameObject:
   - component: {fileID: 1132510966}
   - component: {fileID: 1132510965}
   - component: {fileID: 1132510964}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: New Game Object
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51274,7 +51304,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1291254297}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bibliotheque
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51489,9 +51519,9 @@ GameObject:
   - component: {fileID: 1309328427}
   - component: {fileID: 1309328426}
   - component: {fileID: 1309328425}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (04)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51844,9 +51874,9 @@ GameObject:
   - component: {fileID: 1322523691}
   - component: {fileID: 1322523690}
   - component: {fileID: 1322523689}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Main Camera (1)
-  m_TagString: MainCamera
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -51969,6 +51999,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1361604852 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3292412398524920116, guid: a5bcc1a80ccb1c849a9495b0dfb782c9,
+    type: 3}
+  m_PrefabInstance: {fileID: 445771303}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1369996726
 Mesh:
   m_ObjectHideFlags: 0
@@ -52339,7 +52375,7 @@ GameObject:
   - component: {fileID: 1411501250}
   - component: {fileID: 1411501249}
   - component: {fileID: 1411501248}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlancherSalle2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52844,9 +52880,9 @@ GameObject:
   - component: {fileID: 1412160941}
   - component: {fileID: 1412160940}
   - component: {fileID: 1412160939}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (9)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53196,7 +53232,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1430892745}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Salle3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53233,9 +53269,9 @@ GameObject:
   - component: {fileID: 1485430327}
   - component: {fileID: 1485430326}
   - component: {fileID: 1485430325}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (15)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53576,6 +53612,172 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -45, z: 0}
+--- !u!1 &1561854470
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561854471}
+  - component: {fileID: 1561854472}
+  - component: {fileID: 1561854473}
+  m_Layer: 0
+  m_Name: BoutCanon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1561854471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561854470}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.15129721, y: -0.1916621, z: -0.018577596, w: 0.96955127}
+  m_LocalPosition: {x: 2.016, y: 0.257, z: 0.184}
+  m_LocalScale: {x: 0.009999999, y: 0.01, z: 0.009999999}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1361604852}
+  m_LocalEulerAnglesHint: {x: -17.488, y: -22.567, z: 1.32}
+--- !u!136 &1561854472
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561854470}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.922961
+  m_Height: 1.845922
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!120 &1561854473
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561854470}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 0.5
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0.04145065
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1 &1589707461
 GameObject:
   m_ObjectHideFlags: 0
@@ -53585,7 +53787,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1589707462}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Salle1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53733,9 +53935,9 @@ GameObject:
   - component: {fileID: 1627166538}
   - component: {fileID: 1627166537}
   - component: {fileID: 1627166536}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Directional Light (1)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53863,7 +54065,7 @@ GameObject:
   - component: {fileID: 1643055141}
   - component: {fileID: 1643055140}
   - component: {fileID: 1643055139}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlancherSalle3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54220,9 +54422,9 @@ GameObject:
   - component: {fileID: 1710539888}
   - component: {fileID: 1710539887}
   - component: {fileID: 1710539886}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (06)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54933,9 +55135,9 @@ GameObject:
   - component: {fileID: 1758469864}
   - component: {fileID: 1758469863}
   - component: {fileID: 1758469862}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (19)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55463,9 +55665,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1836194459}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Decor
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55681,9 +55883,9 @@ GameObject:
   - component: {fileID: 1870297995}
   - component: {fileID: 1870297994}
   - component: {fileID: 1870297993}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (17)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56033,7 +56235,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1886062190}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Salle2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56070,9 +56272,9 @@ GameObject:
   - component: {fileID: 1888781513}
   - component: {fileID: 1888781512}
   - component: {fileID: 1888781511}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (20)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56961,9 +57163,9 @@ GameObject:
   - component: {fileID: 1976271745}
   - component: {fileID: 1976271744}
   - component: {fileID: 1976271743}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (2)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57318,9 +57520,9 @@ GameObject:
   - component: {fileID: 1982938913}
   - component: {fileID: 1982938912}
   - component: {fileID: 1982938911}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube (13)
-  m_TagString: Untagged
+  m_TagString: Decor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -9,11 +9,12 @@ TagManager:
   - Anchor
   - PlayerHand
   - Destroyer
+  - Decor
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Decor
   - Water
   - UI
   - Player
@@ -55,3 +56,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
+  m_MigratedRenderPipelines: []
