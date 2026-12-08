@@ -5665,6 +5665,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Panneau_Test
       objectReference: {fileID: 0}
+    - target: {fileID: 6896537625706280819, guid: df71c8b8301757f419963dfab1dd9953,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7437312924194863625, guid: df71c8b8301757f419963dfab1dd9953,
         type: 3}
       propertyPath: m_Camera
@@ -8579,6 +8584,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Socket_Test
       objectReference: {fileID: 0}
+    - target: {fileID: 4022236994108915521, guid: 5ea61c3d9c588504f94c48659af806c0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11002,6 +11012,79 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 840235041}
   m_SourcePrefab: {fileID: 100100000, guid: a1adb4a6fb2422d47b8534d95732c77e, type: 3}
+--- !u!1001 &3079394284151096806
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.875
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 942875732747169482, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5142933913177729542, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_Name
+      value: Miroir_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 8111336620055763651, guid: 34d1acd2174a3f44e9387202b78b42fd,
+        type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 4607428429233221390}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34d1acd2174a3f44e9387202b78b42fd, type: 3}
 --- !u!1001 &3273666558425841836
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11900,6 +11983,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Cube_Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 1105256937909465739, guid: 399a68baf9a3f0740bb00c7c222865f0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7323801929020444125, guid: 399a68baf9a3f0740bb00c7c222865f0,
         type: 3}
@@ -13105,3 +13193,4 @@ SceneRoots:
   - {fileID: 7672387679008187849}
   - {fileID: 939036857676728768}
   - {fileID: 402801644268088439}
+  - {fileID: 3079394284151096806}
