@@ -279,7 +279,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f9569a7434a57d64d89eed83e847bf25,
         type: 3}
       propertyPath: m_Name
-      value: Magic Book-Opened 1 (2)
+      value: Magic Book-Opened - Indices 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -426,22 +426,22 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15.292637
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.88747245
+      value: 1.311063
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15.292638
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.99
+      value: -20.35
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
@@ -451,7 +451,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 50.83
+      value: 50.78
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
@@ -488,6 +488,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f97d3743b877f6b4a93b3e8776d32d8c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 240357464956f094b91d32ed71c93f85, type: 2}
     - target: {fileID: 919132149155446097, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_Name
@@ -1553,7 +1558,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f9569a7434a57d64d89eed83e847bf25,
         type: 3}
       propertyPath: m_Name
-      value: Magic Book-Opened 1 (3)
+      value: Magic Book-Opened - Indices 9_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3367,68 +3372,73 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15.292637
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.88747245
+      value: 1.311063
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15.292638
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -21.596
+      value: -21.228
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.24980009
+      value: -0.259
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 53.193
+      value: 53.142
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.28624335
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: -0.025900355
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.95775723
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.009751599
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 180
+      value: 181.92
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 33.237
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 182.525
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f97d3743b877f6b4a93b3e8776d32d8c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fad0f317889344642850e9f857e0ef3f, type: 2}
     - target: {fileID: 919132149155446097, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_Name
@@ -4782,7 +4792,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "La Com\xE8te fuit aussi loin que possible vers le nord."
+  m_text: Neptune fuit aussi loin que possible vers le nord.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -6962,7 +6972,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "La Lune ne regarde jamais le nord de la Voie lact\xE9e."
+  m_text: "La lune ne regarde jamais le nord de la Voie lact\xE9e."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -13536,7 +13546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "La Lune ne se r\xE9fugie dans aucun coin de la Voie lact\xE9e. "
+  m_text: "La lune ne se r\xE9fuge dans aucun coin de la Voie lact\xE9e. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -54156,7 +54166,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f9569a7434a57d64d89eed83e847bf25,
         type: 3}
       propertyPath: m_Name
-      value: Magic Book-Opened 1 (1)
+      value: Magic Book-Opened - Indices 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56998,7 +57008,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Le Soleil ne s\u2019approche pas du bord de la Voie lact\xE9e."
+  m_text: "Le soleil ne s\u2019approche pas du bord de la Voie lact\xE9e."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -57603,7 +57613,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "La Com\xE8te file plus \xE0 l\u2019est que le Soleil. "
+  m_text: "Neptune file plus \xE0 l\u2019est que le soleil. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -59275,8 +59285,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Saturne et lalune se croisent du regard, ni dans le m\xEAme couloir, ni
-    c\xF4te \xE0 c\xF4te, mais tout contre. "
+  m_text: "Saturne et la lune se croisent du regard, ni dans le m\xEAme couloir,
+    ni c\xF4te \xE0 c\xF4te, mais tout contre. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -63707,7 +63717,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 90.43298, y: -5.8150024, z: -94.194}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.242, y: 0.12}
+  m_AnchoredPosition: {x: 0.25, y: 0.12}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2056121079
@@ -63730,7 +63740,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Le soleil n\u2019ose pas fr\xF4ler la com\xE8te, pas m\xEAme en diagonale."
+  m_text: "Le soleil n\u2019ose pas fr\xF4ler neptune, pas m\xEAme en diagonale."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a32190826f385541aa554e9c3404a5e, type: 2}
   m_sharedMaterial: {fileID: 8676099421189177919, guid: 7a32190826f385541aa554e9c3404a5e,
@@ -64894,32 +64904,32 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15.292637
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.88747245
+      value: 1.311063
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15.292638
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.77
+      value: -20.33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.24980009
+      value: -0.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 52.29
+      value: 52.26
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
@@ -64929,12 +64939,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: 0.99945575
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.032989085
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
@@ -64954,8 +64964,13 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 3.7810059
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f97d3743b877f6b4a93b3e8776d32d8c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 01b4e72c267f01d49a145ad548e0180b, type: 2}
     - target: {fileID: 919132149155446097, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_Name
@@ -64983,72 +64998,77 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15.292637
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.88747245
+      value: 1.311063
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15.292638
+      value: 22.591814
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.19
+      value: -19.581
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.24980009
+      value: -0.264
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 53.06
+      value: 53.436
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: -0.8219934
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: 0.011963161
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.56936955
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.0014365092
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 180
+      value: 181.033
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 110.573
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -179.084
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f97d3743b877f6b4a93b3e8776d32d8c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d06ae228d74bfa240a056ca635a2ae41, type: 2}
     - target: {fileID: 919132149155446097, guid: f97d3743b877f6b4a93b3e8776d32d8c,
         type: 3}
       propertyPath: m_Name
-      value: Medaillon_Comete
+      value: Medaillon_Neptune
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
