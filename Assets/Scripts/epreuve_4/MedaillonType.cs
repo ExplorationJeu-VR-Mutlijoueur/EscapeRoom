@@ -1,0 +1,1 @@
+public enum MedallionType { None, Sun, Moon, Neptune, Saturn }
