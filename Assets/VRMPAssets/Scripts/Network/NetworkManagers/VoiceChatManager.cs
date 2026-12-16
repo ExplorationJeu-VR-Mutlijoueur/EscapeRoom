@@ -316,9 +316,7 @@ namespace XRMultiplayer
         {
             if (NetworkManager.Singleton.IsConnectedClient & !m_ConnectedToRoom)
             {
-                Channel3DProperties properties = new(AudibleDistance, ConversationalDistance, AudioFadeIntensity, AudioFadeModel);
-                Utils.Log($"{k_DebugPrepend}Joining Voice Channel: {m_CurrentLobbyId}, properties: {properties}");
-                await VivoxService.Instance.JoinPositionalChannelAsync(m_CurrentLobbyId, m_ChatCapability, properties);
+                await VivoxService.Instance.JoinGroupChannelAsync(m_CurrentLobbyId, m_ChatCapability);
 
                 // Once connecting, make sure we are still in the game session, if not, disconnect from the voice chat.
                 if (!NetworkManager.Singleton.IsConnectedClient)
@@ -465,7 +463,10 @@ namespace XRMultiplayer
             {
                 m_ConnectedToRoom = true;
                 m_LocalParticpant = participant;
-                m_SelfMuted.Value = false;
+                if (Permission.HasUserAuthorizedPermission(Permission.Microphone))
+                {
+                    ToggleSelfMute(true, false);
+                }
                 XRINetworkPlayer.LocalPlayer.SetVoiceId(m_LocalParticpant.PlayerId);
                 Utils.Log($"{k_DebugPrepend}Joined Voice Channel: {m_CurrentLobbyId}");
                 m_ConnectionStatus.Value = "Joined Voice Channel";

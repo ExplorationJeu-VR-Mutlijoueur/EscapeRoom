@@ -315,7 +315,6 @@ namespace XRMultiplayer
             XRINetworkGameManager.LocalPlayerColor.Subscribe(UpdateLocalPlayerColor);
             XRINetworkGameManager.LocalPlayerName.Subscribe(UpdateLocalPlayerName);
             m_VoiceChat.selfMuted.Subscribe(SelfMutedChanged);
-            m_VoiceChat.ToggleSelfMute(true, true);
 
             onSpawnedLocal?.Invoke();
         }
