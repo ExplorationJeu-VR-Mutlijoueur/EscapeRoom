@@ -25,6 +25,7 @@ public sealed class PriseTelescopeVR :
     private XRSimpleInteractable poignee;
     private BoxCollider zonePrise;
     private InputAction actionQuitter;
+    private AudioClip sonToucher;
 
     private IXRSelectInteractor derniereMain;
     private bool attendreRelachement;
@@ -38,6 +39,7 @@ public sealed class PriseTelescopeVR :
     {
         poignee = GetComponent<XRSimpleInteractable>();
         zonePrise = GetComponent<BoxCollider>();
+        sonToucher = Resources.Load<AudioClip>("Toucher_Telescope");
 
         actionQuitter = new InputAction(
             "QuitterTelescope",
@@ -152,6 +154,9 @@ public sealed class PriseTelescopeVR :
         frameEntree = Time.frameCount;
 
         Debug.Log("Télescope : observation activée.", this);
+        if (sonToucher != null)
+            AudioSource.PlayClipAtPoint(sonToucher, zonePrise.bounds.center, 0.25f);
+
         quandObservationCommence.Invoke();
     }
 

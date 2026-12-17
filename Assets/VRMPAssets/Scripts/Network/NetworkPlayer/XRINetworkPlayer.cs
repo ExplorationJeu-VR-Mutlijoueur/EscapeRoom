@@ -24,6 +24,9 @@ namespace XRMultiplayer
         /// </summary>
         public static XRINetworkPlayer LocalPlayer;
 
+        internal readonly NetworkVariable<bool> marcheEnCours = new(false,
+            NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
         [Header("Avatar Transform References"), Tooltip("Assign to local avatar transform.")]
         /// <summary>
         /// Non-Local player transforms.
