@@ -6,11 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/CarteNiveauSara.unity
+    guid: 076106f51c44fbf4fb506e5883401cac
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 13f6f87036926f94ab0417ca1b31725c
   - enabled: 0
     path: Assets/Scenes/BasicScene.unity
     guid: bc761d9a86b33554f85fd11bb1f87ba3
+  - enabled: 1
+    path: Assets/Scenes/Tests/VR_Test.unity
+    guid: 0f8c6e0bda2094245b40a2ebf462a42c
+  - enabled: 1
+    path: Assets/Scenes/CarteNiveau.unity
+    guid: 87d303fc272d77d4194805447920e0f6
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f,
       type: 2}

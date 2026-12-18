@@ -24,6 +24,9 @@ namespace XRMultiplayer
         /// </summary>
         public static XRINetworkPlayer LocalPlayer;
 
+        internal readonly NetworkVariable<bool> marcheEnCours = new(false,
+            NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
         [Header("Avatar Transform References"), Tooltip("Assign to local avatar transform.")]
         /// <summary>
         /// Non-Local player transforms.
@@ -315,7 +318,6 @@ namespace XRMultiplayer
             XRINetworkGameManager.LocalPlayerColor.Subscribe(UpdateLocalPlayerColor);
             XRINetworkGameManager.LocalPlayerName.Subscribe(UpdateLocalPlayerName);
             m_VoiceChat.selfMuted.Subscribe(SelfMutedChanged);
-            m_VoiceChat.ToggleSelfMute(true, true);
 
             onSpawnedLocal?.Invoke();
         }

@@ -123,6 +123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7784919235243739335}
   - component: {fileID: 7950800726555858119}
+  - component: {fileID: 843082360100017301}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -1417,3 +1418,19 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 8792743807233795412}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &843082360100017301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4257447556974277867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4159622d8ca04b39b4ab1cbc6ec4986f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  marche: {fileID: 8300000, guid: 63308f9a9593ae64eb9a49a62f8221f3, type: 3}
+  controleur: {fileID: 0}
+  deplacement: {fileID: 0}
+  avatarDistant: {fileID: 4950753110966121755}
