@@ -1,34 +1,31 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 
-/// <summary>
-/// Prototype local : deux epreuves avant l'acces a la salle commune.
-/// RayonLumineux calcule les impacts dans LateUpdate, avec l'ordre par defaut 0.
-/// Ce gestionnaire lit les deux recepteurs ensuite, sans ecouter leurs transitions
-/// intermediaires pendant le calcul des differents rayons de la meme image.
-/// </summary>
 [DefaultExecutionOrder(1000)]
 [DisallowMultipleComponent]
 public sealed class ProgressionObservatoire : MonoBehaviour
 {
-    [Header("Epreuve 1 - constellations")]
-    [SerializeField] private ConstellationVR constellation;
+    [Header("Constellation")]
+    [SerializeField] private TracePuppisVR constellation;
 
-    [Header("Epreuve 2 - miroirs")]
+    [Header("Miroirs")]
     [SerializeField] private RecepteurRayon recepteurSalleA;
     [SerializeField] private RecepteurRayon recepteurSalleB;
 
-    [Header("Voyants des portes - objets visuels uniquement")]
-    [SerializeField] private GameObject[] voyantsConstellations = new GameObject[2];
-    [SerializeField] private GameObject[] voyantsMiroirs = new GameObject[2];
+    [Header("Voyants constellation : A puis B")]
+    [SerializeField]
+    private VoyantPorteVR[] voyantsConstellations =
+        new VoyantPorteVR[2];
 
-    [Header("Acces a la salle commune")]
-    [SerializeField] private PorteCoulissanteVR[] portes = new PorteCoulissanteVR[2];
+    [Header("Voyants miroirs : A puis B")]
+    [SerializeField]
+    private VoyantPorteVR[] voyantsMiroirs =
+        new VoyantPorteVR[2];
 
-    [Header("Evenements")]
-    [SerializeField] private UnityEvent quandConstellationsReussies = new UnityEvent();
-    [SerializeField] private UnityEvent quandMiroirsReussis = new UnityEvent();
-    [SerializeField] private UnityEvent quandPortesDeverrouillees = new UnityEvent();
+    [Header("Portes : A puis B")]
+    [SerializeField]
+    private PorteCoulissanteVR[] portes =
+        new PorteCoulissanteVR[2];
 
     private bool configurationValide;
 
@@ -36,29 +33,45 @@ public sealed class ProgressionObservatoire : MonoBehaviour
     public bool MiroirsReussis { get; private set; }
     public bool PortesDeverrouillees { get; private set; }
 
-    private void Awake()
+    private void Start()
     {
-        if (constellation == null || recepteurSalleA == null || recepteurSalleB == null)
+        if (constellation == null ||
+            recepteurSalleA == null ||
+            recepteurSalleB == null ||
+            recepteurSalleA == recepteurSalleB)
         {
-            SignalerConfiguration("Assigner la constellation et les deux recepteurs.");
+            SignalerErreur(
+                "Assigner Puppis et les deux récepteurs distincts."
+            );
             return;
         }
 
-        if (recepteurSalleA == recepteurSalleB)
+        if (!VerifierVoyants())
         {
-            SignalerConfiguration("Les recepteurs A et B doivent etre deux composants distincts.");
+            SignalerErreur(
+                "Assigner quatre voyants distincts "
+                + "et configurer leurs matériaux."
+            );
             return;
         }
 
-        if (portes == null || portes.Length != 2 || portes[0] == null ||
-            portes[1] == null || portes[0] == portes[1])
+        if (portes == null ||
+            portes.Length != 2 ||
+            portes[0] == null ||
+            portes[1] == null ||
+            portes[0] == portes[1] ||
+            !portes[0].isActiveAndEnabled ||
+            !portes[1].isActiveAndEnabled)
         {
-            SignalerConfiguration("Assigner exactement deux portes distinctes.");
+            SignalerErreur(
+                "Assigner deux contrôleurs de porte distincts et actifs."
+            );
             return;
         }
 
         DefinirVoyants(voyantsConstellations, false);
         DefinirVoyants(voyantsMiroirs, false);
+
         configurationValide = true;
     }
 
@@ -67,44 +80,86 @@ public sealed class ProgressionObservatoire : MonoBehaviour
         if (!configurationValide || PortesDeverrouillees)
             return;
 
-        if (!ConstellationsReussies && constellation.EstReussie)
+        if (!ConstellationsReussies &&
+            constellation.EstReussie)
         {
             ConstellationsReussies = true;
+
             DefinirVoyants(voyantsConstellations, true);
-            quandConstellationsReussies.Invoke();
+
+            Debug.Log("Progression : Puppis validée.", this);
         }
 
-        if (!MiroirsReussis && recepteurSalleA.EstActif && recepteurSalleB.EstActif)
+        if (!MiroirsReussis &&
+            recepteurSalleA.EstActif &&
+            recepteurSalleB.EstActif)
         {
             MiroirsReussis = true;
+
             DefinirVoyants(voyantsMiroirs, true);
-            quandMiroirsReussis.Invoke();
+
+            Debug.Log("Progression : miroirs validés.", this);
         }
 
         if (!ConstellationsReussies || !MiroirsReussis)
             return;
 
         PortesDeverrouillees = true;
+
         foreach (PorteCoulissanteVR porte in portes)
             porte.Ouvrir();
-        quandPortesDeverrouillees.Invoke();
+
+        Debug.Log("Progression : ouverture des portes.", this);
     }
 
-    private static void DefinirVoyants(GameObject[] voyants, bool actif)
+    private bool VerifierVoyants()
     {
-        if (voyants == null)
-            return;
-
-        foreach (GameObject voyant in voyants)
+        if (voyantsConstellations == null ||
+            voyantsConstellations.Length != 2 ||
+            voyantsMiroirs == null ||
+            voyantsMiroirs.Length != 2)
         {
-            if (voyant != null)
-                voyant.SetActive(actif);
+            return false;
         }
+
+        var uniques = new HashSet<VoyantPorteVR>();
+
+        VoyantPorteVR[] tous =
+        {
+            voyantsConstellations[0],
+            voyantsConstellations[1],
+            voyantsMiroirs[0],
+            voyantsMiroirs[1]
+        };
+
+        foreach (VoyantPorteVR voyant in tous)
+        {
+            if (voyant == null ||
+                !voyant.EstConfigure ||
+                !uniques.Add(voyant))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
-    private void SignalerConfiguration(string detail)
+    private static void DefinirVoyants(
+        VoyantPorteVR[] voyants,
+        bool reussi)
     {
-        Debug.LogError("ProgressionObservatoire : " + detail, this);
+        foreach (VoyantPorteVR voyant in voyants)
+            voyant.DefinirEtat(reussi);
+    }
+
+    private void SignalerErreur(string message)
+    {
+        Debug.LogError(
+            "ProgressionObservatoire : " + message,
+            this
+        );
+
         enabled = false;
     }
 }

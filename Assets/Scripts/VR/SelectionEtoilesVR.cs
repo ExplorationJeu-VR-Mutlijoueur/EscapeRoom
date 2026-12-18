@@ -28,11 +28,12 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
     private bool etaitEnObservation;
     private bool attendreRelachement;
 
-    private readonly MaterialPropertyBlock blocCouleur =
-        new MaterialPropertyBlock();
+    private MaterialPropertyBlock blocCouleur;
 
     private static readonly int CouleurBase =
         Shader.PropertyToID("_BaseColor");
+
+    public Transform[] Etoiles => etoiles;
 
     private void Awake()
     {
@@ -90,7 +91,15 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
 
     private void OnEnable()
     {
-        actionValider?.Enable();
+        if (actionValider != null)
+        {
+            actionValider.Enable();
+
+            Debug.Log(
+                "[Étoiles] Sélection active.",
+                this
+            );
+        }
     }
 
     private void OnDisable()
@@ -110,6 +119,23 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
     private void LateUpdate()
     {
         bool actif = observation.EstEnObservation;
+
+        if (actionValider.WasPressedThisFrame())
+        {
+            int cible = actif ? TrouverEtoileVisee() : -1;
+
+            string nomEtoile = cible >= 0
+                ? etoiles[cible].name
+                : "aucune";
+
+            Debug.Log(
+                "[Étoiles] Gâchette reçue" +
+                " | Observation : " + actif +
+                " | Étoile visée : " + nomEtoile +
+                " | Attend relâchement : " + attendreRelachement,
+                this
+            );
+        }
 
         if (reticule.gameObject.activeSelf != actif)
             reticule.gameObject.SetActive(actif);
@@ -134,6 +160,12 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             ? new Color32(255, 200, 87, 255)
             : Color.white;
 
+        // Créer le bloc avant de l'utiliser.
+        if (blocCouleur == null)
+        {
+            blocCouleur = new MaterialPropertyBlock();
+        }
+
         reticule.GetPropertyBlock(blocCouleur);
         blocCouleur.SetColor(CouleurBase, couleur);
         reticule.SetPropertyBlock(blocCouleur);
@@ -152,7 +184,19 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
                 this
             );
 
-            quandEtoileSelectionnee.Invoke(etoileVisee);
+            TracePuppisVR trace = GetComponent<TracePuppisVR>();
+
+            if (trace == null)
+            {
+                Debug.LogError(
+                    "TracePuppisVR est absent de l'objet " + gameObject.name,
+                    this
+                );
+
+                return;
+            }
+
+            trace.AjouterEtoile(etoileVisee);
         }
     }
 
