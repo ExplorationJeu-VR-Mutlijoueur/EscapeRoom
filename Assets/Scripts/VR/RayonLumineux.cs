@@ -1,21 +1,40 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Calcule un rayon et ses rebonds sur les colliders appartenant a un
-/// RotationMiroir. Le LineRenderer peut etre masque sans arreter le calcul.
-/// </summary>
+[DefaultExecutionOrder(200)]
 [DisallowMultipleComponent]
 public sealed class RayonLumineux : MonoBehaviour
 {
+    [Header("Affichage")]
     [SerializeField] private LineRenderer trace;
-    [SerializeField, Min(0.1f)] private float distanceMax = 12f;
-    [SerializeField, Range(0, 8)] private int rebondsMax = 4;
-    [SerializeField] private LayerMask couchesCollision = Physics.DefaultRaycastLayers;
+    [SerializeField, Min(0.1f)] private float distanceMax = 50f;
+    [SerializeField]
+    private LayerMask couchesCollision =
+        Physics.DefaultRaycastLayers;
 
-    private const float DecalageApresImpact = 0.002f;
-    private readonly List<Vector3> points = new List<Vector3>(10);
+    [Header("Centres des miroirs : 1, 2, 3")]
+    [SerializeField]
+    private Transform[] centresMiroirs =
+        new Transform[3];
+
+    [SerializeField] private Transform centreRecepteur;
+
+    [Header("Tolerance de direction horizontale")]
+    [SerializeField, Range(0.1f, 15f)]
+    private float toleranceAngle = 3f;
+
+    private readonly List<Vector3> points =
+        new List<Vector3>(5);
+
+    private readonly RaycastHit[] impacts =
+        new RaycastHit[128];
+
+    private readonly RotationMiroir[] miroirs =
+        new RotationMiroir[3];
+
+    private RecepteurRayon recepteur;
     private RecepteurRayon recepteurActuel;
+    private bool avertissementCollisions;
 
     private void Awake()
     {
@@ -26,59 +45,312 @@ public sealed class RayonLumineux : MonoBehaviour
         {
             trace.useWorldSpace = true;
             trace.loop = false;
+            trace.positionCount = 0;
         }
+    }
+
+    private void Start()
+    {
+        if (!ConfigurerReferences())
+        {
+            Debug.LogError(
+                "RayonLumineux : assigner le trace, trois centres " +
+                "distincts avec RotationMiroir sur leurs parents, " +
+                "et un centre de recepteur avec RecepteurRayon " +
+                "sur son parent.",
+                this
+            );
+
+            enabled = false;
+        }
+    }
+
+    private bool ConfigurerReferences()
+    {
+        if (trace == null ||
+            centresMiroirs == null ||
+            centresMiroirs.Length != 3 ||
+            centreRecepteur == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (centresMiroirs[i] == null)
+                return false;
+
+            miroirs[i] = centresMiroirs[i]
+                .GetComponentInParent<RotationMiroir>();
+
+            if (miroirs[i] == null ||
+                centreRecepteur.IsChildOf(miroirs[i].transform))
+            {
+                return false;
+            }
+
+            for (int j = 0; j < i; j++)
+            {
+                if (miroirs[i] == miroirs[j])
+                    return false;
+            }
+        }
+
+        recepteur = centreRecepteur
+            .GetComponentInParent<RecepteurRayon>();
+
+        return recepteur != null;
+    }
+
+    private bool ReferencesActives()
+    {
+        if (trace == null ||
+            centreRecepteur == null ||
+            !centreRecepteur.gameObject.activeInHierarchy ||
+            recepteur == null ||
+            !recepteur.isActiveAndEnabled)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (centresMiroirs[i] == null ||
+                !centresMiroirs[i].gameObject.activeInHierarchy ||
+                miroirs[i] == null ||
+                !miroirs[i].isActiveAndEnabled)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void LateUpdate()
     {
-        // Les boutons peuvent avoir tourne un collider pendant cette image.
+        if (!ReferencesActives())
+        {
+            ActualiserRecepteur(null);
+
+            if (trace != null)
+                trace.positionCount = 0;
+
+            return;
+        }
+
         Physics.SyncTransforms();
 
-        Vector3 origine = transform.position;
-        Vector3 direction = transform.forward;
-        float distanceRestante = Mathf.Max(0f, distanceMax);
-        RecepteurRayon cible = null;
-
         points.Clear();
-        points.Add(origine);
+        points.Add(transform.position);
 
-        // Un dernier segment reste possible apres le dernier rebond.
-        for (int rebond = 0; rebond <= rebondsMax && distanceRestante > 0f; rebond++)
+        bool reussi = CalculerParcours();
+
+        ActualiserRecepteur(reussi ? recepteur : null);
+
+        trace.positionCount = points.Count;
+
+        for (int i = 0; i < points.Count; i++)
+            trace.SetPosition(i, points[i]);
+    }
+
+    private bool CalculerParcours()
+    {
+        float reste = Mathf.Max(0f, distanceMax);
+
+        // L'emetteur fixe vise le centre du premier miroir.
+        if (!RejoindreCentre(
+                transform.position,
+                centresMiroirs[0].position,
+                null,
+                miroirs[0].transform,
+                ref reste))
         {
-            if (!Physics.Raycast(origine, direction, out RaycastHit impact,
-                    distanceRestante, couchesCollision, QueryTriggerInteraction.Ignore))
-            {
-                points.Add(origine + direction * distanceRestante);
-                break;
-            }
-
-            points.Add(impact.point);
-            distanceRestante -= impact.distance;
-
-            RecepteurRayon candidat = impact.collider.GetComponentInParent<RecepteurRayon>();
-            if (candidat != null && candidat.isActiveAndEnabled)
-            {
-                cible = candidat;
-                break;
-            }
-
-            RotationMiroir miroir = impact.collider.GetComponentInParent<RotationMiroir>();
-            if (miroir == null || rebond >= rebondsMax)
-                break; // Un obstacle ordinaire arrete le rayon.
-
-            direction = Vector3.Reflect(direction, impact.normal).normalized;
-            origine = impact.point + direction * DecalageApresImpact;
-            distanceRestante = Mathf.Max(0f, distanceRestante - DecalageApresImpact);
+            return false;
         }
 
-        ActualiserRecepteur(cible);
-
-        if (trace != null)
+        for (int i = 0; i < 3; i++)
         {
-            trace.positionCount = points.Count;
-            for (int i = 0; i < points.Count; i++)
-                trace.SetPosition(i, points[i]);
+            Vector3 centre = centresMiroirs[i].position;
+
+            Vector3 precedent = i == 0
+                ? transform.position
+                : centresMiroirs[i - 1].position;
+
+            Transform suivant = i < 2
+                ? centresMiroirs[i + 1]
+                : centreRecepteur;
+
+            Transform racineSuivante = i < 2
+                ? miroirs[i + 1].transform
+                : recepteur.transform;
+
+            // Le reglage du joueur est compare en vue de dessus.
+            Vector3 entree = Horizontale(centre - precedent);
+
+            Vector3 normale =
+                Horizontale(centresMiroirs[i].forward);
+
+            Vector3 versCible =
+                Horizontale(suivant.position - centre);
+
+            if (entree == Vector3.zero ||
+                normale == Vector3.zero ||
+                versCible == Vector3.zero)
+            {
+                return false;
+            }
+
+            Vector3 sortie =
+                Vector3.Reflect(entree, normale).normalized;
+
+            if (Vector3.Angle(sortie, versCible) > toleranceAngle)
+            {
+                DessinerFinLibre(
+                    centre,
+                    sortie,
+                    reste,
+                    miroirs[i].transform
+                );
+
+                return false;
+            }
+
+            // Bonne direction : raccord au centre reel en 3D.
+            if (!RejoindreCentre(
+                    centre,
+                    suivant.position,
+                    miroirs[i].transform,
+                    racineSuivante,
+                    ref reste))
+            {
+                return false;
+            }
         }
+
+        return true;
+    }
+
+    private bool RejoindreCentre(
+        Vector3 depart,
+        Vector3 arrivee,
+        Transform racineDepart,
+        Transform racineArrivee,
+        ref float reste)
+    {
+        Vector3 trajet = arrivee - depart;
+        float longueur = trajet.magnitude;
+
+        if (longueur < 0.001f || reste <= 0f)
+            return false;
+
+        Vector3 direction = trajet / longueur;
+        float portee = Mathf.Min(longueur, reste);
+
+        if (PremierObstacle(
+                depart,
+                direction,
+                portee,
+                racineDepart,
+                racineArrivee,
+                out Vector3 impact))
+        {
+            points.Add(impact);
+            return false;
+        }
+
+        points.Add(depart + direction * portee);
+
+        reste = Mathf.Max(0f, reste - portee);
+
+        return portee >= longueur;
+    }
+
+    private void DessinerFinLibre(
+        Vector3 depart,
+        Vector3 direction,
+        float distance,
+        Transform racineDepart)
+    {
+        if (distance <= 0f)
+            return;
+
+        PremierObstacle(
+            depart,
+            direction,
+            distance,
+            racineDepart,
+            null,
+            out Vector3 fin
+        );
+
+        points.Add(fin);
+    }
+
+    private bool PremierObstacle(
+        Vector3 depart,
+        Vector3 direction,
+        float distance,
+        Transform ignorerA,
+        Transform ignorerB,
+        out Vector3 point)
+    {
+        point = depart + direction * distance;
+
+        int nombre = Physics.RaycastNonAlloc(
+            depart,
+            direction,
+            impacts,
+            distance,
+            couchesCollision,
+            QueryTriggerInteraction.Ignore
+        );
+
+        // Un tableau plein ne garantit pas les impacts les plus proches.
+        if (nombre == impacts.Length)
+        {
+            point = depart;
+
+            if (!avertissementCollisions)
+            {
+                avertissementCollisions = true;
+
+                Debug.LogWarning(
+                    "RayonLumineux : trop de colliders sur le trajet. " +
+                    "Verifier Couches Collision.",
+                    this
+                );
+            }
+
+            return true;
+        }
+
+        float plusProche = float.PositiveInfinity;
+
+        for (int i = 0; i < nombre; i++)
+        {
+            Transform objet = impacts[i].collider.transform;
+
+            if ((ignorerA != null && objet.IsChildOf(ignorerA)) ||
+                (ignorerB != null && objet.IsChildOf(ignorerB)))
+            {
+                continue;
+            }
+
+            if (impacts[i].distance < plusProche)
+            {
+                plusProche = impacts[i].distance;
+                point = impacts[i].point;
+            }
+        }
+
+        return !float.IsPositiveInfinity(plusProche);
+    }
+
+    private static Vector3 Horizontale(Vector3 direction)
+    {
+        direction.y = 0f;
+        return direction.normalized;
     }
 
     private void ActualiserRecepteur(RecepteurRayon cible)
@@ -89,20 +361,24 @@ public sealed class RayonLumineux : MonoBehaviour
                 recepteurActuel.DefinirSource(this, false);
 
             recepteurActuel = cible;
+
+            if (cible != null)
+            {
+                Debug.Log(
+                    "Rayon : trois miroirs valides, recepteur atteint.",
+                    this
+                );
+            }
         }
 
-        // Cet appel est sans effet supplementaire si la source est deja presente.
-        // Il permet aussi de reactiver correctement un recepteur apres une pause.
         if (recepteurActuel != null)
             recepteurActuel.DefinirSource(this, true);
     }
 
     private void OnDisable()
     {
-        if (recepteurActuel != null)
-            recepteurActuel.DefinirSource(this, false);
+        ActualiserRecepteur(null);
 
-        recepteurActuel = null;
         if (trace != null)
             trace.positionCount = 0;
     }

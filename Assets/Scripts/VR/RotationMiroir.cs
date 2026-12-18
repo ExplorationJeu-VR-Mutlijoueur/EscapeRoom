@@ -1,19 +1,19 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Rotation locale d'un pivot de miroir, par crans autour de son axe Y.
-/// Les boutons UI peuvent appeler TournerGauche et TournerDroite.
-/// </summary>
 [DisallowMultipleComponent]
 public sealed class RotationMiroir : MonoBehaviour
 {
+    [Header("Reglage")]
     [SerializeField, Range(4, 72)]
-    [Tooltip("24 positions correspondent a des crans de 15 degres.")]
     private int nombrePositions = 24;
 
+    [SerializeField, Min(0)]
+    private int positionDepart = 3;
+
     [SerializeField]
-    private UnityEvent<int> positionChangee = new UnityEvent<int>();
+    private UnityEvent<int> positionChangee =
+        new UnityEvent<int>();
 
     private Quaternion rotationInitiale;
 
@@ -21,7 +21,13 @@ public sealed class RotationMiroir : MonoBehaviour
 
     private void Awake()
     {
-        rotationInitiale = transform.localRotation;
+        // La rotation enregistree dans la scene est la solution.
+        rotationInitiale = transform.rotation;
+    }
+
+    private void Start()
+    {
+        DefinirPosition(positionDepart);
     }
 
     public void TournerGauche()
@@ -34,19 +40,24 @@ public sealed class RotationMiroir : MonoBehaviour
         DefinirPosition(PositionActuelle + 1);
     }
 
-    // Point d'entree pour appliquer une position connue, notamment depuis le reseau.
-    // Ce composant ne realise pas la synchronisation multijoueur lui-meme.
     public void DefinirPosition(int position)
     {
-        int totalPositions = Mathf.Max(2, nombrePositions);
-        int nouvellePosition = ((position % totalPositions) + totalPositions) % totalPositions;
+        int total = Mathf.Clamp(nombrePositions, 4, 72);
+
+        int nouvellePosition =
+            ((position % total) + total) % total;
 
         if (nouvellePosition == PositionActuelle)
             return;
 
         PositionActuelle = nouvellePosition;
-        float angle = 360f * PositionActuelle / totalPositions;
-        transform.localRotation = rotationInitiale * Quaternion.AngleAxis(angle, Vector3.up);
+
+        float angle =
+            360f * PositionActuelle / total;
+
+        transform.rotation =
+            Quaternion.AngleAxis(angle, Vector3.up)
+            * rotationInitiale;
 
         positionChangee.Invoke(PositionActuelle);
     }
