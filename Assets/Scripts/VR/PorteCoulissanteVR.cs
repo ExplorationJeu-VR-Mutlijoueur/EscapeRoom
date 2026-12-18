@@ -1,31 +1,84 @@
 using UnityEngine;
 
-/// <summary>
-/// Deplace un panneau depuis sa position locale au demarrage.
-/// L'objet portant ce composant reste actif pendant l'ouverture.
-/// </summary>
 [DisallowMultipleComponent]
 public sealed class PorteCoulissanteVR : MonoBehaviour
 {
-    [SerializeField] private Transform panneau;
-    [SerializeField] private Vector3 deplacementLocal = new Vector3(0f, 2.3f, 0f);
-    [SerializeField, Min(0.05f)] private float dureeOuverture = 1.2f;
+    [Header("Les trois parties mobiles de la porte")]
+    [SerializeField]
+    private Transform[] partiesMobiles = new Transform[3];
 
-    private Vector3 positionFermee;
+    [Header("Repère fixe placé sur les gonds")]
+    [SerializeField] private Transform pivotCharniere;
+
+    [Header("Ouverture")]
+    [SerializeField, Range(-180f, 180f)]
+    private float angleOuverture = 90f;
+
+    [SerializeField, Min(0.05f)]
+    private float dureeOuverture = 1.2f;
+
     private float progression;
+    private float angleDejaApplique;
     private bool ouvertureDemandee;
-    private bool initialisee;
 
     public bool EstOuverte => progression >= 1f;
 
     private void Awake()
     {
-        Initialiser();
+        if (pivotCharniere == null ||
+            partiesMobiles == null ||
+            partiesMobiles.Length == 0)
+        {
+            SignalerErreur(
+                "Assigner les parties mobiles et le repère des charnières."
+            );
+            return;
+        }
+
+        for (int i = 0; i < partiesMobiles.Length; i++)
+        {
+            Transform partie = partiesMobiles[i];
+
+            if (partie == null)
+            {
+                SignalerErreur("Une partie mobile est manquante.");
+                return;
+            }
+
+            if (pivotCharniere == partie ||
+                pivotCharniere.IsChildOf(partie))
+            {
+                SignalerErreur(
+                    "Le repère des charnières doit être extérieur "
+                    + "aux parties mobiles."
+                );
+                return;
+            }
+
+            for (int j = 0; j < i; j++)
+            {
+                Transform autre = partiesMobiles[j];
+
+                if (partie == autre ||
+                    partie.IsChildOf(autre) ||
+                    autre.IsChildOf(partie))
+                {
+                    SignalerErreur(
+                        "Assigner des parties distinctes, sans sélectionner "
+                        + "à la fois un objet et son enfant."
+                    );
+                    return;
+                }
+            }
+        }
     }
 
+    [ContextMenu("Tester l'ouverture (Play)")]
     public void Ouvrir()
     {
-        Initialiser();
+        if (!Application.isPlaying || !enabled)
+            return;
+
         ouvertureDemandee = true;
     }
 
@@ -34,19 +87,32 @@ public sealed class PorteCoulissanteVR : MonoBehaviour
         if (!ouvertureDemandee || EstOuverte)
             return;
 
-        progression = Mathf.Min(1f, progression + Time.deltaTime / Mathf.Max(0.05f, dureeOuverture));
-        float interpolation = Mathf.SmoothStep(0f, 1f, progression);
-        panneau.localPosition = Vector3.Lerp(positionFermee, positionFermee + deplacementLocal, interpolation);
+        progression = Mathf.Min(
+            1f,
+            progression +
+            Time.deltaTime / Mathf.Max(0.05f, dureeOuverture)
+        );
+
+        float interpolation =
+            Mathf.SmoothStep(0f, 1f, progression);
+
+        float angleCible = angleOuverture * interpolation;
+        float variationAngle = angleCible - angleDejaApplique;
+
+        Vector3 point = pivotCharniere.position;
+        Vector3 axe = pivotCharniere.up;
+
+        foreach (Transform partie in partiesMobiles)
+        {
+            partie.RotateAround(point, axe, variationAngle);
+        }
+
+        angleDejaApplique = angleCible;
     }
 
-    private void Initialiser()
+    private void SignalerErreur(string message)
     {
-        if (initialisee)
-            return;
-
-        if (panneau == null)
-            panneau = transform;
-        positionFermee = panneau.localPosition;
-        initialisee = true;
+        Debug.LogError("PorteCoulissanteVR : " + message, this);
+        enabled = false;
     }
 }
