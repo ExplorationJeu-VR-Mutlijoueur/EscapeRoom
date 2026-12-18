@@ -754,6 +754,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 153982007679157697, guid: f6336ac4ac8b4d34bc5072418cdc62a0,
+        type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1178791450436251564, guid: f6336ac4ac8b4d34bc5072418cdc62a0,
         type: 3}
       propertyPath: m_CameraYOffset
@@ -1354,7 +1359,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &467940697
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2292,7 +2297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1114544025}
-  - component: {fileID: 1114544024}
+  - component: {fileID: 1114544026}
   m_Layer: 0
   m_Name: GestionMultijoueur
   m_TagString: Untagged
@@ -2300,25 +2305,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1114544024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1114544023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51ddb34e9187a7649ad90ecd4c1ca844, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GestionMultijoueur
-  panelMenuPrincipal: {fileID: 1915887012}
-  panelRejoindrePartie: {fileID: 467940696}
-  panelSalleAttente: {fileID: 1781434940}
-  inputCodePartie: {fileID: 0}
-  texteCodePartie: {fileID: 0}
-  texteNombreJoueurs: {fileID: 0}
-  texteStatut: {fileID: 0}
 --- !u!4 &1114544025
 Transform:
   m_ObjectHideFlags: 0
@@ -2334,6 +2320,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1114544026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114544023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51ddb34e9187a7649ad90ecd4c1ca844, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestionMultijoueur
+  menuPrincipal: {fileID: 1915887012}
+  menuSalleAttente: {fileID: 1781434940}
+  menuRejoindrePartie: {fileID: 467940696}
+  nomJoueur1: {fileID: 364665215}
+  etatJoueur1: {fileID: 2016897622}
+  nomJoueur2: {fileID: 1708899360}
+  etatJoueur2: {fileID: 247333896}
+  boutonCommencerPartie: {fileID: 1226152198}
+  texteBoutonCommencerPartie: {fileID: 1486562980}
+  texteRecherchePartie: {fileID: 213119889}
+  nomSceneJeu: CarteNiveau
 --- !u!1 &1154936410
 GameObject:
   m_ObjectHideFlags: 0
@@ -2553,7 +2562,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1226152199}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114544026}
+        m_TargetAssemblyTypeName: GestionMultijoueur, Assembly-CSharp
+        m_MethodName: ActionJoueur
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1226152199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2771,7 +2792,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1339887778}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114544026}
+        m_TargetAssemblyTypeName: GestionMultijoueur, Assembly-CSharp
+        m_MethodName: CreerPartie
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1339887778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3029,7 +3062,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1530125411}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114544026}
+        m_TargetAssemblyTypeName: GestionMultijoueur, Assembly-CSharp
+        m_MethodName: QuitterJeu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1530125411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3080,6 +3125,7 @@ GameObject:
   - component: {fileID: 1537497500}
   - component: {fileID: 1537497499}
   - component: {fileID: 1537497502}
+  - component: {fileID: 1537497503}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3175,6 +3221,23 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
+--- !u!114 &1537497503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537497497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1557383982
 GameObject:
   m_ObjectHideFlags: 0
@@ -3256,7 +3319,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1557383985}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114544026}
+        m_TargetAssemblyTypeName: GestionMultijoueur, Assembly-CSharp
+        m_MethodName: RejoindrePartie
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1557383985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3393,7 +3468,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1602904076}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114544026}
+        m_TargetAssemblyTypeName: GestionMultijoueur, Assembly-CSharp
+        m_MethodName: QuitterPartie
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1602904076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3408,7 +3495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0.0627451, b: 0.40784314, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4246,7 +4333,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1915887013
 RectTransform:
   m_ObjectHideFlags: 0

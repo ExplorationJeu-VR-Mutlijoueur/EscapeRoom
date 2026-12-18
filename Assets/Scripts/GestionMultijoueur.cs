@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -63,7 +64,9 @@ public class GestionMultijoueur : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError(e);
+            Debug.LogError(
+                "Erreur d'initialisation : " + e
+            );
         }
     }
 
@@ -101,7 +104,9 @@ public class GestionMultijoueur : MonoBehaviour
         {
             RetourMenu();
 
-            Debug.LogError(e);
+            Debug.LogError(
+                "Erreur de création : " + e
+            );
         }
         finally
         {
@@ -153,7 +158,9 @@ public class GestionMultijoueur : MonoBehaviour
         {
             RetourMenu();
 
-            Debug.LogError("Connexion impossible : " + e);
+            Debug.LogError(
+                "Connexion impossible : " + e
+            );
         }
         finally
         {
@@ -234,15 +241,19 @@ public class GestionMultijoueur : MonoBehaviour
                 "Nom",
                 new PlayerProperty(
                     nouveauNom,
-                    VisibilityOptions.Member
+                    VisibilityPropertyOptions.Member
                 )
             );
 
             await session.SaveCurrentPlayerDataAsync();
+
+            Debug.Log("Nom enregistré : " + nouveauNom);
         }
         catch (Exception e)
         {
-            Debug.LogError(e);
+            Debug.LogError(
+                "Erreur de modification du nom : " + e
+            );
         }
         finally
         {
@@ -301,15 +312,19 @@ public class GestionMultijoueur : MonoBehaviour
                 "Pret",
                 new PlayerProperty(
                     estPret ? "false" : "true",
-                    VisibilityOptions.Member
+                    VisibilityPropertyOptions.Member
                 )
             );
 
             await session.SaveCurrentPlayerDataAsync();
+
+            Debug.Log("Joueur prêt : " + !estPret);
         }
         catch (Exception e)
         {
-            Debug.LogError(e);
+            Debug.LogError(
+                "Erreur de changement d'état : " + e
+            );
         }
         finally
         {
@@ -471,10 +486,14 @@ public class GestionMultijoueur : MonoBehaviour
             nomJoueur2.SetTextWithoutNotify("");
 
             RetourMenu();
+
+            Debug.Log("Partie quittée");
         }
         catch (Exception e)
         {
-            Debug.LogError(e);
+            Debug.LogError(
+                "Erreur de déconnexion : " + e
+            );
         }
         finally
         {
