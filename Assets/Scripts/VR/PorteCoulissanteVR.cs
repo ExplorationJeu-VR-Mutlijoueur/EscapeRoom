@@ -63,9 +63,25 @@ public sealed class PorteCoulissanteVR : MonoBehaviour
                     partie.IsChildOf(autre) ||
                     autre.IsChildOf(partie))
                 {
+                    string cause;
+
+                    if (partie == autre)
+                    {
+                        cause = "Le meme objet est reference deux fois";
+                    }
+                    else if (partie.IsChildOf(autre))
+                    {
+                        cause = $"Element {i} est un enfant de Element {j}";
+                    }
+                    else
+                    {
+                        cause = $"Element {j} est un enfant de Element {i}";
+                    }
+
                     SignalerErreur(
-                        "Assigner des parties distinctes, sans sélectionner "
-                        + "à la fois un objet et son enfant."
+                        $"Sur {name} : {cause}.\n" +
+                        $"Element {j} : {autre.name}\n" +
+                        $"Element {i} : {partie.name}"
                     );
                     return;
                 }
