@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,19 +8,19 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class SelectionEtoilesVR : MonoBehaviour
 {
-    [Header("Références")]
+    [Header("RÃ©fÃ©rences")]
     [SerializeField] private ObservationCielVR observation;
 
-    [Tooltip("Ordre des références : A, B, C, D, E.")]
-    [SerializeField] private Transform[] etoiles = new Transform[5];
+    [Tooltip("Ordre des rÃ©fÃ©rences : A, B, C, D, E, F, G, H, I.")]
+    [SerializeField] private Transform[] etoiles = new Transform[9];
 
     [SerializeField] private Renderer reticule;
 
-    [Header("Tolérance de visée en degrés")]
+    [Header("TolÃ©rance de visÃ©e en degrÃ©s")]
     [SerializeField, Range(0.2f, 5f)]
     private float angleVisee = 1.2f;
 
-    [Header("Événement pour le futur tracé")]
+    [Header("Ã‰vÃ©nement pour le futur tracÃ©")]
     [SerializeField]
     private UnityEvent<int> quandEtoileSelectionnee =
         new UnityEvent<int>();
@@ -38,15 +39,14 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
     private void Awake()
     {
         if (observation == null ||
-            observation.CameraJoueur == null ||
             observation.RepereCiel == null ||
             reticule == null ||
             etoiles == null ||
-            etoiles.Length < 2)
+            etoiles.Length < 9)
         {
             Debug.LogError(
                 "SelectionEtoilesVR : assigner l'observation, " +
-                "le réticule et les cinq étoiles.",
+                "le rÃ©ticule et les neuf Ã©toiles.",
                 this
             );
 
@@ -63,8 +63,8 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
                 !etoile.IsChildOf(observation.RepereCiel))
             {
                 Debug.LogError(
-                    "SelectionEtoilesVR : assigner cinq étoiles " +
-                    "distinctes appartenant à Ciel_Telescope.",
+                    "SelectionEtoilesVR : assigner neuf Ã©toiles " +
+                    "distinctes appartenant Ã  Ciel_Telescope.",
                     this
                 );
 
@@ -96,7 +96,7 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             actionValider.Enable();
 
             Debug.Log(
-                "[Étoiles] Sélection active.",
+                "[Ã‰toiles] SÃ©lection active.",
                 this
             );
         }
@@ -118,6 +118,14 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
 
     private void LateUpdate()
     {
+        // ATTENDRE LA CAMERA DU JOUEUR LOCAL
+        if (observation == null ||
+            observation.CameraJoueur == null ||
+            actionValider == null)
+        {
+            return;
+        }
+
         bool actif = observation.EstEnObservation;
 
         if (actionValider.WasPressedThisFrame())
@@ -129,10 +137,10 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
                 : "aucune";
 
             Debug.Log(
-                "[Étoiles] Gâchette reçue" +
+                "[Ã‰toiles] GÃ¢chette reÃ§ue" +
                 " | Observation : " + actif +
-                " | Étoile visée : " + nomEtoile +
-                " | Attend relâchement : " + attendreRelachement,
+                " | Ã‰toile visÃ©e : " + nomEtoile +
+                " | Attend relÃ¢chement : " + attendreRelachement,
                 this
             );
         }
@@ -146,7 +154,7 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             return;
         }
 
-        // Éviter une sélection involontaire à l'entrée.
+        // Ã‰viter une sÃ©lection involontaire Ã  l'entrÃ©e.
         if (!etaitEnObservation)
         {
             etaitEnObservation = true;
@@ -160,7 +168,7 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             ? new Color32(255, 200, 87, 255)
             : Color.white;
 
-        // Créer le bloc avant de l'utiliser.
+        // CrÃ©er le bloc avant de l'utiliser.
         if (blocCouleur == null)
         {
             blocCouleur = new MaterialPropertyBlock();
@@ -180,7 +188,8 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             actionValider.WasPressedThisFrame())
         {
             Debug.Log(
-                "Étoile sélectionnée : " + etoiles[etoileVisee].name,
+                "Ã‰toile sÃ©lectionnÃ©e : " +
+                etoiles[etoileVisee].name,
                 this
             );
 
@@ -189,13 +198,15 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             if (trace == null)
             {
                 Debug.LogError(
-                    "TracePuppisVR est absent de l'objet " + gameObject.name,
+                    "TracePuppisVR est absent de l'objet " +
+                    gameObject.name,
                     this
                 );
 
                 return;
             }
 
+            // ENVOI DE L'ETOILE AU SYSTEME DE TRACE RESEAU
             trace.AjouterEtoile(etoileVisee);
         }
     }
@@ -212,12 +223,16 @@ public sealed class SelectionEtoilesVR : MonoBehaviour
             if (!etoiles[i].gameObject.activeInHierarchy)
                 continue;
 
-            Vector3 direction = etoiles[i].position - tete.position;
+            Vector3 direction =
+                etoiles[i].position - tete.position;
 
             if (direction.sqrMagnitude < 0.0001f)
                 continue;
 
-            float angle = Vector3.Angle(tete.forward, direction);
+            float angle = Vector3.Angle(
+                tete.forward,
+                direction
+            );
 
             if (angle < meilleurAngle)
             {

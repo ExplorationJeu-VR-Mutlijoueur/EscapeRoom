@@ -429,13 +429,19 @@ public class GestionMultijoueur : MonoBehaviour
         if (!JoueurEstPret(RecupererClient()))
             return;
 
-        if (NetworkManager.Singleton == null ||
-            !NetworkManager.Singleton.IsHost)
-            return;
+        NetworkManager nm = NetworkManager.Singleton;
 
-        if (NetworkManager.Singleton
-            .ConnectedClientsIds.Count != 2)
+        if (nm == null || !nm.IsHost)
+        {
+            Debug.LogError("NetworkManager ou Host introuvable");
             return;
+        }
+
+        if (nm.ConnectedClientsIds.Count != 2)
+        {
+            Debug.LogError("Les deux joueurs ne sont pas connectés");
+            return;
+        }
 
         if (string.IsNullOrWhiteSpace(nomSceneJeu))
         {
@@ -445,16 +451,30 @@ public class GestionMultijoueur : MonoBehaviour
 
         lancementEnCours = true;
 
-        var resultat = NetworkManager.Singleton
-            .SceneManager.LoadScene(
-                nomSceneJeu,
-                LoadSceneMode.Single
+        // DÉBOGAGE DU CHARGEMENT RÉSEAU
+
+        nm.SceneManager.OnSceneEvent += evenement =>
+        {
+            Debug.Log(
+                "[SCENE RESEAU] " +
+                evenement.SceneEventType +
+                " | Scene : " + evenement.SceneName +
+                " | Client ID : " + evenement.ClientId
             );
+        };
+
+        Debug.Log("Chargement de la scène : " + nomSceneJeu);
+
+        var resultat = nm.SceneManager.LoadScene(
+            nomSceneJeu,
+            LoadSceneMode.Single
+        );
+
+        Debug.Log("Résultat du chargement : " + resultat);
 
         if (resultat != SceneEventProgressStatus.Started)
         {
             lancementEnCours = false;
-
             Debug.LogError(resultat);
         }
     }
@@ -548,3 +568,4 @@ public class GestionMultijoueur : MonoBehaviour
         }
     }
 }
+

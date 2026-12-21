@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -13,6 +14,9 @@ public sealed class ClicMiroirVR : MonoBehaviour
     private XRSimpleInteractable interactable;
     private RotationMiroir rotation;
 
+    // SYNCHRONISATION RESEAU
+    private SynchronisationRotation synchronisationRotation;
+
     private InputAction clicGauche;
     private InputAction clicDroit;
 
@@ -20,6 +24,10 @@ public sealed class ClicMiroirVR : MonoBehaviour
     {
         interactable = GetComponent<XRSimpleInteractable>();
         rotation = GetComponent<RotationMiroir>();
+
+        // RECUPERATION DU SCRIPT RESEAU
+        synchronisationRotation =
+            GetComponent<SynchronisationRotation>();
 
         if (interactable == null || rotation == null)
         {
@@ -117,13 +125,22 @@ public sealed class ClicMiroirVR : MonoBehaviour
         if (!clicValide)
             return;
 
-        rotation.TournerDroite();
+        // ROTATION MULTIJOUEUR
+        if (synchronisationRotation != null &&
+            synchronisationRotation.IsSpawned)
+        {
+            synchronisationRotation.DemanderRotation();
+        }
+        else
+        {
+            // ROTATION HORS LIGNE
+            rotation.TournerDroite();
+        }
 
         if (afficherDiagnostic)
         {
             Debug.Log(
-                "[Miroir] Rotation confirmee : " + name +
-                " | Position : " + rotation.PositionActuelle,
+                "[Miroir] Demande de rotation : " + name,
                 this
             );
         }

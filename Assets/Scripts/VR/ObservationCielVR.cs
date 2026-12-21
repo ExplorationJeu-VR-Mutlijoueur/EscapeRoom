@@ -1,6 +1,8 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using Unity.Netcode;
 
 [DisallowMultipleComponent]
 public sealed class ObservationCielVR : MonoBehaviour
@@ -12,7 +14,7 @@ public sealed class ObservationCielVR : MonoBehaviour
     private Material skyboxAvant;
     private bool skyboxActiveAvant;
 
-    [Header("RÈfÈrences")]
+    [Header("R√©f√©rences")]
     [SerializeField] private Camera cameraJoueur;
     [SerializeField] private GameObject cielTelescope;
 
@@ -21,7 +23,7 @@ public sealed class ObservationCielVR : MonoBehaviour
     private Color couleurCiel =
         new Color32(8, 15, 36, 255);
 
-    [Header("DÈplacements et menus ‡ suspendre")]
+    [Header("D√©placements et menus √† suspendre")]
     [SerializeField]
     private GameObject[] objetsASuspendre = new GameObject[0];
 
@@ -53,13 +55,12 @@ public sealed class ObservationCielVR : MonoBehaviour
     {
         coucheCiel = LayerMask.NameToLayer("ObservationImmersive");
 
-        if (cameraJoueur == null ||
-            cielTelescope == null ||
+        if (cielTelescope == null ||
             coucheCiel < 0)
         {
             Debug.LogError(
-                "ObservationCielVR : assigner la camÈra du casque, " +
-                "Ciel_Telescope et crÈer la couche ObservationImmersive.",
+                "ObservationCielVR : assigner Ciel_Telescope " +
+                "et cr√©er la couche ObservationImmersive.",
                 this
             );
 
@@ -67,12 +68,11 @@ public sealed class ObservationCielVR : MonoBehaviour
             return;
         }
 
-        if (transform.IsChildOf(cielTelescope.transform) ||
-            cameraJoueur.transform.IsChildOf(cielTelescope.transform))
+        if (transform.IsChildOf(cielTelescope.transform))
         {
             Debug.LogError(
-                "ObservationCielVR : le script et la camÈra " +
-                "doivent rester en dehors de Ciel_Telescope.",
+                "ObservationCielVR : le script doit rester " +
+                "en dehors de Ciel_Telescope.",
                 this
             );
 
@@ -80,11 +80,55 @@ public sealed class ObservationCielVR : MonoBehaviour
             return;
         }
 
-        // Appliquer la bonne couche au ciel et ‡ toutes ses Ètoiles.
+        // Appliquer la bonne couche au ciel et √† toutes ses √©toiles.
         foreach (Transform enfant in
             cielTelescope.GetComponentsInChildren<Transform>(true))
         {
             enfant.gameObject.layer = coucheCiel;
+        }
+
+        cielTelescope.SetActive(false);
+    }
+
+    // ATTENDRE L'APPARITION DU JOUEUR LOCAL
+    private void Update()
+    {
+        if (!pret || cameraJoueur == null)
+        {
+            InitialiserJoueurLocal();
+        }
+    }
+
+    // RECUPERATION DE LA CAMERA DU JOUEUR LOCAL
+    private void InitialiserJoueurLocal()
+    {
+        // MODE MULTIJOUEUR
+        if (NetworkManager.Singleton != null &&
+            NetworkManager.Singleton.IsListening)
+        {
+            if (GestionJoueurVR.JoueurLocal == null)
+                return;
+
+            cameraJoueur = GestionJoueurVR.JoueurLocal
+                .GetComponentInChildren<Camera>(false);
+
+            if (cameraJoueur == null)
+                return;
+        }
+
+        // ATTENDRE LA CAMERA
+        if (cameraJoueur == null)
+            return;
+
+        if (cameraJoueur.transform.IsChildOf(
+            cielTelescope.transform))
+        {
+            Debug.LogError(
+                "La cam√©ra doit rester en dehors de Ciel_Telescope.",
+                this
+            );
+
+            return;
         }
 
         donneesCamera =
@@ -94,21 +138,38 @@ public sealed class ObservationCielVR : MonoBehaviour
 
         if (skyboxCamera == null)
         {
-            skyboxCamera = cameraJoueur.gameObject.AddComponent<Skybox>();
+            skyboxCamera =
+                cameraJoueur.gameObject.AddComponent<Skybox>();
+
             skyboxCamera.enabled = false;
         }
 
-        cielTelescope.SetActive(false);
         pret = true;
+
+        Debug.Log(
+            "[Observation] Cam√©ra locale trouv√©e : " +
+            cameraJoueur.name,
+            this
+        );
     }
 
     public void EntrerObservation()
     {
-        if (!Application.isPlaying || !pret ||
-            !isActiveAndEnabled || enObservation)
+        if (!Application.isPlaying ||
+            !isActiveAndEnabled ||
+            enObservation)
         {
             return;
         }
+
+        // VERIFIER QUE LE JOUEUR LOCAL EST DISPONIBLE
+        if (!pret || cameraJoueur == null)
+        {
+            InitialiserJoueurLocal();
+        }
+
+        if (!pret || cameraJoueur == null)
+            return;
 
         Transform parentCiel = cielTelescope.transform.parent;
 
@@ -124,7 +185,7 @@ public sealed class ObservationCielVR : MonoBehaviour
             return;
         }
 
-        // MÈmoriser les rÈglages de la salle.
+        // M√©moriser les r√©glages de la salle.
         masqueAvant = cameraJoueur.cullingMask;
         fondAvant = cameraJoueur.clearFlags;
         couleurAvant = cameraJoueur.backgroundColor;
@@ -133,14 +194,17 @@ public sealed class ObservationCielVR : MonoBehaviour
 
         if (donneesCamera != null)
         {
-            postProcessingAvant = donneesCamera.renderPostProcessing;
-            masqueVolumesAvant = donneesCamera.volumeLayerMask;
+            postProcessingAvant =
+                donneesCamera.renderPostProcessing;
+
+            masqueVolumesAvant =
+                donneesCamera.volumeLayerMask;
 
             donneesCamera.volumeLayerMask = 1 << coucheCiel;
             donneesCamera.renderPostProcessing = true;
         }
 
-        // Le ciel prend son orientation une seule fois ‡ l'entrÈe.
+        // Le ciel prend son orientation une seule fois √† l'entr√©e.
         cielTelescope.transform.SetPositionAndRotation(
             cameraJoueur.transform.position,
             cameraJoueur.transform.rotation
@@ -162,8 +226,12 @@ public sealed class ObservationCielVR : MonoBehaviour
         {
             cameraJoueur.clearFlags = CameraClearFlags.SolidColor;
         }
+
         cameraJoueur.backgroundColor = couleurCiel;
-        cameraJoueur.farClipPlane = Mathf.Max(distanceAvant, 50f);
+
+        cameraJoueur.farClipPlane =
+            Mathf.Max(distanceAvant, 50f);
+
         cameraJoueur.useOcclusionCulling = false;
 
         enObservation = true;
@@ -171,32 +239,57 @@ public sealed class ObservationCielVR : MonoBehaviour
 
         foreach (GameObject objet in objetsASuspendre)
         {
-            if (objet == null || !objet.activeSelf)
-                continue;
-
-            // ProtÈger le systËme, la camÈra et le ciel.
-            if (transform.IsChildOf(objet.transform) ||
-                cameraJoueur.transform.IsChildOf(objet.transform) ||
-                cielTelescope.transform.IsChildOf(objet.transform) ||
-                objet.GetComponentInChildren<PriseTelescopeVR>(true) != null)
-            {
-                continue;
-            }
-
-            objetsSuspendus.Add(objet);
-            objet.SetActive(false);
+            SuspendreObjet(objet);
         }
+
+        // SUSPENDRE LA LOCOMOTION DU JOUEUR LOCAL
+        if (GestionJoueurVR.JoueurLocal != null)
+        {
+            Transform locomotion =
+                GestionJoueurVR.JoueurLocal.transform.Find(
+                    "Locomotion"
+                );
+
+            if (locomotion != null)
+            {
+                SuspendreObjet(locomotion.gameObject);
+            }
+        }
+    }
+
+    private void SuspendreObjet(GameObject objet)
+    {
+        if (objet == null ||
+            !objet.activeInHierarchy ||
+            objetsSuspendus.Contains(objet))
+        {
+            return;
+        }
+
+        // Prot√©ger le syst√®me, la cam√©ra et le ciel.
+        if (transform.IsChildOf(objet.transform) ||
+            cameraJoueur.transform.IsChildOf(objet.transform) ||
+            cielTelescope.transform.IsChildOf(objet.transform) ||
+            objet.GetComponentInChildren<PriseTelescopeVR>(true) != null ||
+            objet.GetComponentInChildren<NetworkObject>(true) != null)
+        {
+            return;
+        }
+
+        objetsSuspendus.Add(objet);
+        objet.SetActive(false);
     }
 
     private void LateUpdate()
     {
-        if (!enObservation || cameraJoueur == null ||
+        if (!enObservation ||
+            cameraJoueur == null ||
             cielTelescope == null)
         {
             return;
         }
 
-        // Suivre la position de la tÍte, sans suivre sa rotation.
+        // Suivre la position de la t√™te, sans suivre sa rotation.
         cielTelescope.transform.position =
             cameraJoueur.transform.position;
     }
@@ -225,8 +318,11 @@ public sealed class ObservationCielVR : MonoBehaviour
 
         if (donneesCamera != null)
         {
-            donneesCamera.renderPostProcessing = postProcessingAvant;
-            donneesCamera.volumeLayerMask = masqueVolumesAvant;
+            donneesCamera.renderPostProcessing =
+                postProcessingAvant;
+
+            donneesCamera.volumeLayerMask =
+                masqueVolumesAvant;
         }
 
         if (cielTelescope != null)
