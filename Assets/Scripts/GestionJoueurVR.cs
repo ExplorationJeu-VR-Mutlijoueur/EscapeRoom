@@ -1,8 +1,11 @@
+
 using UnityEngine;
 using Unity.Netcode;
 
 public class GestionJoueurVR : NetworkBehaviour
 {
+    public static GestionJoueurVR JoueurLocal { get; private set; }
+
     [Header("Objets VR locaux")]
     public GameObject[] objetsLocaux;
 
@@ -20,12 +23,17 @@ public class GestionJoueurVR : NetworkBehaviour
         base.OnNetworkSpawn();
 
         ConfigurerJoueur(IsOwner);
+
+        // RECUPERATION DU JOUEUR LOCAL
+        if (IsOwner)
+        {
+            JoueurLocal = this;
+        }
     }
 
     private void ConfigurerJoueur(bool joueurLocal)
     {
         // ACTIVATION DES OBJETS VR LOCAUX
-
         foreach (GameObject objet in objetsLocaux)
         {
             if (objet != null)
@@ -33,7 +41,6 @@ public class GestionJoueurVR : NetworkBehaviour
         }
 
         // ACTIVATION DES COMPOSANTS VR LOCAUX
-
         foreach (Behaviour composant in composantsLocaux)
         {
             if (composant != null)
@@ -41,12 +48,10 @@ public class GestionJoueurVR : NetworkBehaviour
         }
 
         // CHARACTER CONTROLLER
-
         if (characterController != null)
             characterController.enabled = joueurLocal;
 
         // VISIBILITÉ DU PERSONNAGE
-
         if (visuelNetwork != null)
         {
             foreach (Renderer rendu in
@@ -57,10 +62,20 @@ public class GestionJoueurVR : NetworkBehaviour
         }
 
         // DÉBOGAGE
-
         if (joueurLocal)
             Debug.Log("Joueur VR local activé");
         else
             Debug.Log("Joueur VR distant");
+    }
+
+    // NETTOYAGE DU JOUEUR LOCAL
+    public override void OnNetworkDespawn()
+    {
+        if (JoueurLocal == this)
+        {
+            JoueurLocal = null;
+        }
+
+        base.OnNetworkDespawn();
     }
 }

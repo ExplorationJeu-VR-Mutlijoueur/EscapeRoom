@@ -1,9 +1,12 @@
+
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Netcode;
 
 [DefaultExecutionOrder(1000)]
 [DisallowMultipleComponent]
-public sealed class ProgressionObservatoire : MonoBehaviour
+[RequireComponent(typeof(NetworkObject))]
+public sealed class ProgressionObservatoire : NetworkBehaviour
 {
     [Header("Constellation")]
     [SerializeField] private TracePuppisVR constellation;
@@ -33,6 +36,29 @@ public sealed class ProgressionObservatoire : MonoBehaviour
     public bool MiroirsReussis { get; private set; }
     public bool PortesDeverrouillees { get; private set; }
 
+    // VARIABLES RESEAU
+
+    private NetworkVariable<bool> constellationsReseau =
+        new NetworkVariable<bool>(
+            false,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+        );
+
+    private NetworkVariable<bool> miroirsReseau =
+        new NetworkVariable<bool>(
+            false,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+        );
+
+    private NetworkVariable<bool> portesReseau =
+        new NetworkVariable<bool>(
+            false,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+        );
+
     private void Start()
     {
         if (constellation == null ||
@@ -41,7 +67,7 @@ public sealed class ProgressionObservatoire : MonoBehaviour
             recepteurSalleA == recepteurSalleB)
         {
             SignalerErreur(
-                "Assigner Puppis et les deux récepteurs distincts."
+                "Assigner Puppis et les deux recepteurs distincts."
             );
             return;
         }
@@ -50,7 +76,7 @@ public sealed class ProgressionObservatoire : MonoBehaviour
         {
             SignalerErreur(
                 "Assigner quatre voyants distincts "
-                + "et configurer leurs matériaux."
+                + "et configurer leurs materiaux."
             );
             return;
         }
@@ -64,7 +90,7 @@ public sealed class ProgressionObservatoire : MonoBehaviour
             !portes[1].isActiveAndEnabled)
         {
             SignalerErreur(
-                "Assigner deux contrôleurs de porte distincts et actifs."
+                "Assigner deux controleurs de porte distincts et actifs."
             );
             return;
         }
@@ -73,6 +99,21 @@ public sealed class ProgressionObservatoire : MonoBehaviour
         DefinirVoyants(voyantsMiroirs, false);
 
         configurationValide = true;
+
+        // RECUPERATION DE L'ETAT RESEAU INITIAL
+        if (IsSpawned)
+            AppliquerEtatReseau();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        constellationsReseau.OnValueChanged += EtatReseauChange;
+        miroirsReseau.OnValueChanged += EtatReseauChange;
+        portesReseau.OnValueChanged += EtatReseauChange;
+
+        AppliquerEtatReseau();
     }
 
     private void LateUpdate()
@@ -80,28 +121,135 @@ public sealed class ProgressionObservatoire : MonoBehaviour
         if (!configurationValide || PortesDeverrouillees)
             return;
 
+        // MODE MULTIJOUEUR
+        if (IsSpawned)
+        {
+            // SEUL LE SERVEUR VALIDE LES ENIGMES
+            if (!IsServer)
+                return;
+
+            VerifierProgressionReseau();
+        }
+        else
+        {
+            // ATTENDRE LE SPAWN EN SESSION MULTIJOUEUR
+            if (NetworkManager.Singleton != null &&
+                NetworkManager.Singleton.IsListening)
+            {
+                return;
+            }
+
+            // MODE HORS LIGNE
+            VerifierProgressionLocale();
+        }
+    }
+
+    // VALIDATION MULTIJOUEUR
+
+    private void VerifierProgressionReseau()
+    {
+        if (!constellationsReseau.Value &&
+            constellation.EstReussie)
+        {
+            constellationsReseau.Value = true;
+        }
+
+        if (!miroirsReseau.Value &&
+            recepteurSalleA.EstActif &&
+            recepteurSalleB.EstActif)
+        {
+            miroirsReseau.Value = true;
+        }
+
+        if (constellationsReseau.Value &&
+            miroirsReseau.Value &&
+            !portesReseau.Value)
+        {
+            portesReseau.Value = true;
+        }
+    }
+
+    // VALIDATION HORS LIGNE
+
+    private void VerifierProgressionLocale()
+    {
         if (!ConstellationsReussies &&
             constellation.EstReussie)
         {
-            ConstellationsReussies = true;
-
-            DefinirVoyants(voyantsConstellations, true);
-
-            Debug.Log("Progression : Puppis validée.", this);
+            ValiderConstellations();
         }
 
         if (!MiroirsReussis &&
             recepteurSalleA.EstActif &&
             recepteurSalleB.EstActif)
         {
-            MiroirsReussis = true;
-
-            DefinirVoyants(voyantsMiroirs, true);
-
-            Debug.Log("Progression : miroirs validés.", this);
+            ValiderMiroirs();
         }
 
-        if (!ConstellationsReussies || !MiroirsReussis)
+        if (ConstellationsReussies &&
+            MiroirsReussis)
+        {
+            OuvrirPortes();
+        }
+    }
+
+    // RECEPTION DES CHANGEMENTS RESEAU
+
+    private void EtatReseauChange(
+        bool ancienEtat,
+        bool nouvelEtat)
+    {
+        AppliquerEtatReseau();
+    }
+
+    private void AppliquerEtatReseau()
+    {
+        if (!configurationValide)
+            return;
+
+        if (constellationsReseau.Value)
+            ValiderConstellations();
+
+        if (miroirsReseau.Value)
+            ValiderMiroirs();
+
+        if (portesReseau.Value)
+            OuvrirPortes();
+    }
+
+    // VALIDATION CONSTELLATION
+
+    private void ValiderConstellations()
+    {
+        if (ConstellationsReussies)
+            return;
+
+        ConstellationsReussies = true;
+
+        DefinirVoyants(voyantsConstellations, true);
+
+        Debug.Log("Progression : Puppis validee.", this);
+    }
+
+    // VALIDATION MIROIRS
+
+    private void ValiderMiroirs()
+    {
+        if (MiroirsReussis)
+            return;
+
+        MiroirsReussis = true;
+
+        DefinirVoyants(voyantsMiroirs, true);
+
+        Debug.Log("Progression : miroirs valides.", this);
+    }
+
+    // OUVERTURE DES PORTES
+
+    private void OuvrirPortes()
+    {
+        if (PortesDeverrouillees)
             return;
 
         PortesDeverrouillees = true;
@@ -161,5 +309,16 @@ public sealed class ProgressionObservatoire : MonoBehaviour
         );
 
         enabled = false;
+    }
+
+    // NETTOYAGE RESEAU
+
+    public override void OnNetworkDespawn()
+    {
+        constellationsReseau.OnValueChanged -= EtatReseauChange;
+        miroirsReseau.OnValueChanged -= EtatReseauChange;
+        portesReseau.OnValueChanged -= EtatReseauChange;
+
+        base.OnNetworkDespawn();
     }
 }
