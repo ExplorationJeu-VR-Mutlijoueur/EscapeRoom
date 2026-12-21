@@ -37,7 +37,7 @@ public class GridPuzzle : NetworkBehaviour
         solved.OnValueChanged -= OnSolved;
     }
 
-    // ---------- Utilisé par les médaillons ----------
+    // Utilisé par les médaillons 
 
     public GridCell CellAt(Vector3 point)
     {
@@ -53,7 +53,7 @@ public class GridPuzzle : NetworkBehaviour
         return true;
     }
 
-    // ---------- Validation (serveur) ----------
+    // Validation (serveur)
 
     void OnButton(SelectEnterEventArgs _) => PressRpc();
 
@@ -73,8 +73,6 @@ public class GridPuzzle : NetworkBehaviour
 
     [Rpc(SendTo.Everyone)]
     void WrongRpc() => onWrong.Invoke();
-
-    // ---------- Sur toutes les machines ----------
 
     void OnSolved(bool previous, bool current)
     {
