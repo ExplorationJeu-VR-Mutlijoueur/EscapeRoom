@@ -3,6 +3,7 @@
     "com.unity.ai.assistant": "2.21.0-pre.2",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.burst": "1.8.30",
+    "com.unity.cloud.gltfast": "6.22.0",
     "com.unity.feature.development": "1.0.2",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.inputsystem": "1.20.0",

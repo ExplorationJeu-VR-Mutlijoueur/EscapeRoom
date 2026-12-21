@@ -9,17 +9,16 @@ TagManager:
   - Anchor
   - PlayerHand
   - Destroyer
-  - Decor
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Decor
+  - ConstellationOptique
   - Water
   - UI
   - Player
   - Mirror
-  - 
+  - ObservationImmersive
   - 
   - 
   - 
