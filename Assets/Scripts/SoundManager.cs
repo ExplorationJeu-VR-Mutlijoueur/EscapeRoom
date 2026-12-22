@@ -5,11 +5,13 @@ using UnityEngine;
  * 
  */
 [DisallowMultipleComponent]
+[RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager Instance { get; private set; } // Singleton pour le soundmanager
     [Header("Ambience")]
     [SerializeField] private AudioClip ambianceSound;
+    [SerializeField, Range(0f, 1f)] private float ambianceVolume = 0.91f;
     [SerializeField] private bool playAmbianceOnAwake = true;
 
     private AudioSource ambianceSource;
@@ -25,11 +27,10 @@ public class SoundManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        AudioSource[] sources = GetComponents<AudioSource>();
-       
-
+        ambianceSource = GetComponent<AudioSource>();
         ambianceSource.loop = true;
         ambianceSource.spatialBlend = 0f;
+        ambianceSource.volume = ambianceVolume;
         ambianceSource.clip = ambianceSound;
 
 

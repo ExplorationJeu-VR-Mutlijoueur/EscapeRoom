@@ -470,6 +470,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 51853098}
   m_CullTransparentMesh: 1
+--- !u!4 &95452427 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1351396847}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &100200400 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1637261586}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &157297340 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1680501587, guid: f6336ac4ac8b4d34bc5072418cdc62a0,
@@ -912,6 +924,210 @@ Camera:
     type: 3}
   m_PrefabInstance: {fileID: 270480404}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &302141416
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.918
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.8999634
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_01_Bunch_Loop (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4251e74f786f37046ba3ad318e0435d8, type: 3}
+--- !u!1001 &302406850
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.1100464
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
+--- !u!1001 &317567266
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.7299998
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4920001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.350037
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
 --- !u!1 &364665213
 GameObject:
   m_ObjectHideFlags: 0
@@ -1627,14 +1843,14 @@ RectTransform:
   m_GameObject: {fileID: 512506130}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.7713685, y: 4.7713685, z: 4.7713685}
+  m_LocalScale: {x: 3.7591703, y: 3.7591703, z: 3.7591703}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1915887013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -542, y: -154}
+  m_AnchoredPosition: {x: -2, y: -204.23402}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &512506132
@@ -1719,6 +1935,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 512506130}
   m_CullTransparentMesh: 1
+--- !u!1001 &608794814
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.42199993
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.0440063
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (8)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
 --- !u!1 &705127193
 GameObject:
   m_ObjectHideFlags: 0
@@ -1810,6 +2094,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705127193}
   m_CullTransparentMesh: 1
+--- !u!1001 &765972024
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.7999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.2280002
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.4630127
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
 --- !u!1 &793420794
 GameObject:
   m_ObjectHideFlags: 0
@@ -1977,6 +2329,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1038349534}
   m_SourcePrefab: {fileID: 100100000, guid: 8a4599009a05bac4e96e76eb9e215a78, type: 3}
+--- !u!4 &844222681 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1763402035}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &865989904
 GameObject:
   m_ObjectHideFlags: 0
@@ -2066,6 +2424,56 @@ MonoBehaviour:
   m_VerticalAxis: Vertical
   m_SubmitButton: Submit
   m_CancelButton: Cancel
+--- !u!1 &875302936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 875302937}
+  m_Layer: 0
+  m_Name: "VFX_\xC9toile"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &875302937
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875302936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.93, y: 2.828, z: -987.15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1468218611}
+  - {fileID: 1118909587}
+  - {fileID: 1170724454}
+  - {fileID: 1658738560}
+  - {fileID: 1350543740}
+  - {fileID: 844222681}
+  - {fileID: 1084768727}
+  - {fileID: 1891251499}
+  - {fileID: 100200400}
+  - {fileID: 1191100624}
+  - {fileID: 968922001}
+  - {fileID: 95452427}
+  - {fileID: 1309507703}
+  - {fileID: 1774737723}
+  - {fileID: 1950509679}
+  - {fileID: 2106322267}
+  - {fileID: 1681437326}
+  - {fileID: 1531386757}
+  - {fileID: 1520945070}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &929960015
 GameObject:
   m_ObjectHideFlags: 0
@@ -2204,6 +2612,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 929960015}
   m_CullTransparentMesh: 1
+--- !u!4 &968922001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1660195835}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &980021648
 GameObject:
   m_ObjectHideFlags: 0
@@ -2279,6 +2693,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 980021648}
   m_CullTransparentMesh: 1
+--- !u!1001 &1037161267
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.6499999
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.618
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.800049
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
 --- !u!1 &1038349531 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 107173126186295438, guid: 8a4599009a05bac4e96e76eb9e215a78,
@@ -2382,6 +2864,12 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &1084768727 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 317567266}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1095511644
 GameObject:
   m_ObjectHideFlags: 0
@@ -2596,6 +3084,80 @@ MonoBehaviour:
   texteBoutonCommencerPartie: {fileID: 1486562980}
   texteRecherchePartie: {fileID: 213119889}
   nomSceneJeu: CarteNiveau
+--- !u!4 &1118909587 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+    type: 3}
+  m_PrefabInstance: {fileID: 302141416}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1142080471
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
 --- !u!1 &1154936410
 GameObject:
   m_ObjectHideFlags: 0
@@ -2642,6 +3204,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1170724454 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 1289920251}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1172986025
 GameObject:
   m_ObjectHideFlags: 0
@@ -2676,7 +3244,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -291, y: 346}
+  m_AnchoredPosition: {x: 17, y: 272}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1172986027
@@ -2717,6 +3285,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1172986025}
   m_CullTransparentMesh: 1
+--- !u!4 &1191100624 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1899054995}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1226152195
 GameObject:
   m_ObjectHideFlags: 0
@@ -2866,6 +3440,148 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226152195}
   m_CullTransparentMesh: 1
+--- !u!1001 &1260573334
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
+--- !u!1001 &1289920251
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.3080001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.524963
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
+--- !u!4 &1309507703 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+    type: 3}
+  m_PrefabInstance: {fileID: 1892425592}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1309810816
 GameObject:
   m_ObjectHideFlags: 0
@@ -2992,14 +3708,14 @@ RectTransform:
   m_GameObject: {fileID: 1339887775}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.154435, y: 4.154435, z: 4.154435}
+  m_LocalScale: {x: 3.2731133, y: 3.2731133, z: 3.2731133}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1915887013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -606, y: 123}
+  m_AnchoredPosition: {x: -99, y: 14}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1339887777
@@ -3096,6 +3812,154 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1339887775}
   m_CullTransparentMesh: 1
+--- !u!4 &1350543740 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 1037161267}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1351396847
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.468
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.1800537
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
+--- !u!1001 &1413516058
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4920001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.9900513
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
+--- !u!4 &1468218611 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+    type: 3}
+  m_PrefabInstance: {fileID: 2040033370}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1486562978
 GameObject:
   m_ObjectHideFlags: 0
@@ -3234,6 +4098,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1486562978}
   m_CullTransparentMesh: 1
+--- !u!4 &1520945070 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 1142080471}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1530125408
 GameObject:
   m_ObjectHideFlags: 0
@@ -3262,14 +4132,14 @@ RectTransform:
   m_GameObject: {fileID: 1530125408}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.7713685, y: 4.7713685, z: 4.7713685}
+  m_LocalScale: {x: 3.7591703, y: 3.7591703, z: 3.7591703}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1915887013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -542, y: -298}
+  m_AnchoredPosition: {x: 46, y: -317.69403}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1530125410
@@ -3366,6 +4236,12 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1530125408}
   m_CullTransparentMesh: 1
+--- !u!4 &1531386757 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 1260573334}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1537497497
 GameObject:
   m_ObjectHideFlags: 0
@@ -3519,14 +4395,14 @@ RectTransform:
   m_GameObject: {fileID: 1557383982}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.7713685, y: 4.7713685, z: 4.7713685}
+  m_LocalScale: {x: 3.7591703, y: 3.7591703, z: 3.7591703}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1915887013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -542, y: -13}
+  m_AnchoredPosition: {x: -83.553, y: -93.15003}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1557383984
@@ -3876,6 +4752,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: -8, y: -5, z: -8, w: -5}
   m_Softness: {x: 0, y: 0}
+--- !u!1001 &1637261586
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4920001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.910034
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
 --- !u!1 &1647574243
 GameObject:
   m_ObjectHideFlags: 0
@@ -3983,6 +4927,86 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1658738560 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 1830389704}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1660195835
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4920001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.9900513
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
+--- !u!4 &1681437326 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 302406850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1708899358
 GameObject:
   m_ObjectHideFlags: 0
@@ -4299,6 +5323,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1722772426}
   m_CullTransparentMesh: 1
+--- !u!1001 &1763402035
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.0199995
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.2680001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.6329956
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
+--- !u!4 &1774737723 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 765972024}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1781434940
 GameObject:
   m_ObjectHideFlags: 0
@@ -4477,6 +5575,216 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829756915}
   m_CullTransparentMesh: 1
+--- !u!1001 &1830389704
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.3080001
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.524963
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
+--- !u!4 &1891251499 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1413516058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1892425592
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.5915947
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.828
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.9904785
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 684cff30b4cc1fc43b362ed7bf0c0124,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop_Mesh
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 684cff30b4cc1fc43b362ed7bf0c0124, type: 3}
+--- !u!1001 &1899054995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.26199985
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.1290283
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 7159241757621ee458f20aaddc7925e6,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_03_Bunch_Loop (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7159241757621ee458f20aaddc7925e6, type: 3}
 --- !u!1 &1911440380
 GameObject:
   m_ObjectHideFlags: 0
@@ -4612,6 +5920,12 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!4 &1950509679 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 608794814}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1976457984
 GameObject:
   m_ObjectHideFlags: 0
@@ -4788,6 +6102,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2016897620}
   m_CullTransparentMesh: 1
+--- !u!1001 &2040033370
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.968
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.3408203
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 4251e74f786f37046ba3ad318e0435d8,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_01_Bunch_Loop
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4251e74f786f37046ba3ad318e0435d8, type: 3}
+--- !u!4 &2106322267 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+    type: 3}
+  m_PrefabInstance: {fileID: 2138678907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2131339473
 GameObject:
   m_ObjectHideFlags: 0
@@ -4926,6 +6314,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2131339473}
   m_CullTransparentMesh: 1
+--- !u!1001 &2138678907
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 875302937}
+    m_Modifications:
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.9300537
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 315355283012410906, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4645475155591706760, guid: 21d5b5454cae37d408da92ce48d79490,
+        type: 3}
+      propertyPath: m_Name
+      value: VFX_Anime_Star_04_LUT_Bunch_Loop (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21d5b5454cae37d408da92ce48d79490, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4936,3 +6392,4 @@ SceneRoots:
   - {fileID: 1154936412}
   - {fileID: 1114544025}
   - {fileID: 832084349}
+  - {fileID: 875302937}
