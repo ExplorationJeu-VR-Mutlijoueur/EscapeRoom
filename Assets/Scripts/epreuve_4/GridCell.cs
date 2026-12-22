@@ -14,5 +14,5 @@ public class GridCell : MonoBehaviour
 
     void Awake() => zone = GetComponent<BoxCollider>(); // la zone de la case est le collider de l'objet
 
-    public bool Contains(Vector3 point) => zone.bounds.Contains(point); // le médaillon est-il dans la zone de la case ?
+    public bool Contains(Bounds bounds) => zone.bounds.Intersects(bounds);
 }
