@@ -15,6 +15,7 @@ public class GridPuzzle : NetworkBehaviour
     [SerializeField] GridCell[] cells;
     [SerializeField] Medallion[] medallions;
     [SerializeField] Button button;
+    [SerializeField] Button resetButton;
     /*[SerializeField] ProgressionManager progression;*/
     [SerializeField] float cooldown = 1.5f;
 
@@ -26,6 +27,7 @@ public class GridPuzzle : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if (button != null) button.onClick.AddListener(ValidatePuzzle);
+        if (resetButton != null) resetButton.onClick.AddListener(ResetPuzzle);
         solved.OnValueChanged += OnSolved;
         if (solved.Value) Freeze();                      // joueur qui rejoint après la fin
     }
@@ -33,6 +35,7 @@ public class GridPuzzle : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         if (button != null) button.onClick.RemoveListener(ValidatePuzzle);
+        if (resetButton != null) resetButton.onClick.RemoveListener(ResetPuzzle);
         solved.OnValueChanged -= OnSolved;
     }
 
@@ -79,6 +82,16 @@ public class GridPuzzle : NetworkBehaviour
     // Validation (serveur)
 
     public void ValidatePuzzle() => PressRpc();
+    public void ResetPuzzle() => ResetPuzzleRpc();
+
+    [Rpc(SendTo.Server)]
+    void ResetPuzzleRpc()
+    {
+        if (solved.Value) return;
+
+        foreach (Medallion medallion in medallions)
+            medallion.ResetToStartRpc();
+    }
 
     [Rpc(SendTo.Server)]
     void PressRpc()

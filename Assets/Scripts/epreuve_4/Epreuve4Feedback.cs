@@ -4,7 +4,7 @@ using System.Collections;
 /*
 Retours de l'épreuve 4 : sons et lampes qui changent de couleur.
 PlayWrong  : à brancher sur GridPuzzle.onWrong  (lampes rouges un instant, puis retour).
-PlaySolved : à brancher sur GridPuzzle.onSolved (lampes vertes pour de bon).
+PlaySolved : à brancher sur GridPuzzle.onSolved (lampes vertes pour de bon). + porte qui pivote pour s'ouvrir.
 */
 
 public class Epreuve4Feedback : MonoBehaviour

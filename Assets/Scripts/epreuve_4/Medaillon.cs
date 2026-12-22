@@ -1,6 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
+using Unity.Netcode.Components;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -10,6 +11,8 @@ Quand la main approche, il demande la propriété pour éviter le délai réseau
 Au relâchement, il se place au centre de la case sous lui, ou retourne
 à sa position de départ s'il est hors grille ou si la case est déjà prise.
 "Cell" donne la case où il se trouve, et "InRightCell" dit si c'est la bonne.
++ onPlaced est déclenché quand le médaillon est placé dans une case libre.
++ ResetToStartRpc() le replace à sa position de départ avec le button Reset.
 */
 
 [RequireComponent(typeof(XRGrabInteractable))]
@@ -28,6 +31,8 @@ public class Medallion : NetworkBehaviour
 
     XRGrabInteractable grab;
     BoxCollider medallionCollider;
+    Rigidbody body;
+    NetworkTransform networkTransform;
     Pose start;
 
     // Case où se trouve le médaillon (null s'il est tenu ou hors de la grille)
@@ -40,6 +45,8 @@ public class Medallion : NetworkBehaviour
     {
         grab = GetComponent<XRGrabInteractable>();
         medallionCollider = GetComponent<BoxCollider>();
+        body = GetComponent<Rigidbody>();
+        networkTransform = GetComponent<NetworkTransform>();
         start = new Pose(transform.position, transform.rotation);
     }
 
@@ -68,6 +75,38 @@ public class Medallion : NetworkBehaviour
     }
 
     public void Freeze() => grab.enabled = false;
+
+    [Rpc(SendTo.Everyone)]
+    public void ResetToStartRpc()
+    {
+        if (IsOwner)
+        {
+            if (body != null)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+                body.position = start.position;
+                body.rotation = start.rotation;
+                body.WakeUp();
+            }
+
+            if (networkTransform != null)
+                networkTransform.Teleport(
+                    start.position,
+                    start.rotation,
+                    transform.localScale
+                );
+            else
+                transform.SetPositionAndRotation(start.position, start.rotation);
+
+            held.Value = false;
+        }
+
+        if (IsServer)
+            placedCellIndex.Value = -1;
+
+        Physics.SyncTransforms();
+    }
 
     // Demander la propriété dès que la main approche masque le délai réseau
     void OnHover(HoverEnterEventArgs _)
