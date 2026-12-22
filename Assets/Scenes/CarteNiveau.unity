@@ -19067,7 +19067,6 @@ GameObject:
   - component: {fileID: 366900220}
   - component: {fileID: 366900221}
   - component: {fileID: 366900219}
-  - component: {fileID: 366900221}
   m_Layer: 0
   m_Name: Progression_Portes
   m_TagString: Untagged
@@ -76725,8 +76724,8 @@ GameObject:
   - component: {fileID: 1243296575}
   - component: {fileID: 1243296576}
   - component: {fileID: 1243296577}
-  - component: {fileID: 1243296578}
   - component: {fileID: 1243296579}
+  - component: {fileID: 1243296578}
   m_Layer: 0
   m_Name: Systeme_Telescope
   m_TagString: Untagged
