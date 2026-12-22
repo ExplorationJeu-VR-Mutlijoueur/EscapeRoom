@@ -1,8 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.UI;
 
 /*
 Gère l'épreuve 4. Les joueurs placent les médaillons librement et rien n'est
@@ -15,7 +14,8 @@ public class GridPuzzle : NetworkBehaviour
 {
     [SerializeField] GridCell[] cells;
     [SerializeField] Medallion[] medallions;
-    [SerializeField] XRSimpleInteractable button;
+    [SerializeField] Button button;
+    [SerializeField] Button resetButton;
     /*[SerializeField] ProgressionManager progression;*/
     [SerializeField] float cooldown = 1.5f;
 
@@ -26,25 +26,44 @@ public class GridPuzzle : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        button.selectEntered.AddListener(OnButton);
+        if (button != null) button.onClick.AddListener(ValidatePuzzle);
+        if (resetButton != null) resetButton.onClick.AddListener(ResetPuzzle);
         solved.OnValueChanged += OnSolved;
         if (solved.Value) Freeze();                      // joueur qui rejoint après la fin
     }
 
     public override void OnNetworkDespawn()
     {
-        button.selectEntered.RemoveListener(OnButton);
+        if (button != null) button.onClick.RemoveListener(ValidatePuzzle);
+        if (resetButton != null) resetButton.onClick.RemoveListener(ResetPuzzle);
         solved.OnValueChanged -= OnSolved;
     }
 
-    // ---------- Utilisé par les médaillons ----------
+    // Utilisé par les médaillons 
 
-    public GridCell CellAt(Vector3 point)
+    public GridCell CellAt(Bounds bounds, Vector3 center)
     {
+        GridCell closest = null;
+        float closestDistance = float.PositiveInfinity;
+
         foreach (GridCell cell in cells)
-            if (cell.Contains(point)) return cell;
-        return null;
+        {
+            if (!cell.Contains(bounds)) continue;
+
+            float distance = (cell.transform.position - center).sqrMagnitude;
+            if (distance >= closestDistance) continue;
+
+            closest = cell;
+            closestDistance = distance;
+        }
+
+        return closest;
     }
+
+    public GridCell CellAt(int index) =>
+        index >= 0 && index < cells.Length ? cells[index] : null;
+
+    public int IndexOf(GridCell cell) => System.Array.IndexOf(cells, cell);
 
     public bool IsFree(GridCell cell, Medallion except)
     {
@@ -53,9 +72,26 @@ public class GridPuzzle : NetworkBehaviour
         return true;
     }
 
-    // ---------- Validation (serveur) ----------
+    public bool IsCellFree(int index, Medallion except)
+    {
+        foreach (Medallion m in medallions)
+            if (m != except && m.PlacedCellIndex == index) return false;
+        return true;
+    }
 
-    void OnButton(SelectEnterEventArgs _) => PressRpc();
+    // Validation (serveur)
+
+    public void ValidatePuzzle() => PressRpc();
+    public void ResetPuzzle() => ResetPuzzleRpc();
+
+    [Rpc(SendTo.Server)]
+    void ResetPuzzleRpc()
+    {
+        if (solved.Value) return;
+
+        foreach (Medallion medallion in medallions)
+            medallion.ResetToStartRpc();
+    }
 
     [Rpc(SendTo.Server)]
     void PressRpc()
@@ -73,8 +109,6 @@ public class GridPuzzle : NetworkBehaviour
 
     [Rpc(SendTo.Everyone)]
     void WrongRpc() => onWrong.Invoke();
-
-    // ---------- Sur toutes les machines ----------
 
     void OnSolved(bool previous, bool current)
     {
