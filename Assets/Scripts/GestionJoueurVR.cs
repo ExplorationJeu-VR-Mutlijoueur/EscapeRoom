@@ -20,6 +20,7 @@ public class GestionJoueurVR : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        Debug.Log($"[JOUEUR VR] Owner ID : {OwnerClientId} | Local ID : {NetworkManager.Singleton.LocalClientId} | IsOwner : {IsOwner} | IsHost : {IsHost}");
         base.OnNetworkSpawn();
 
         ConfigurerJoueur(IsOwner);

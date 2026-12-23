@@ -34,6 +34,9 @@ public class GestionMultijoueur : MonoBehaviour
     [Header("Scène de jeu")]
     public string nomSceneJeu;
 
+    [Header("Mode de test")]
+    [SerializeField] private bool modeTestSolo = false;
+
     private ISession session;
     private bool servicesPrets;
     private bool connexionEnCours;
@@ -88,7 +91,7 @@ public class GestionMultijoueur : MonoBehaviour
             SessionOptions options = new SessionOptions
             {
                 MaxPlayers = 2,
-                IsPrivate = false,
+                IsPrivate = modeTestSolo,
                 IsLocked = false
 
             }.WithRelayNetwork();
@@ -396,8 +399,7 @@ public class GestionMultijoueur : MonoBehaviour
                 "Commencer Partie";
 
             boutonCommencerPartie.interactable =
-                clientConnecte &&
-                clientPret &&
+                (modeTestSolo || (clientConnecte && clientPret)) &&
                 !connexionEnCours &&
                 !lancementEnCours;
         }
@@ -426,7 +428,7 @@ public class GestionMultijoueur : MonoBehaviour
             lancementEnCours)
             return;
 
-        if (!JoueurEstPret(RecupererClient()))
+        if (!modeTestSolo && !JoueurEstPret(RecupererClient()))
             return;
 
         NetworkManager nm = NetworkManager.Singleton;
@@ -437,7 +439,8 @@ public class GestionMultijoueur : MonoBehaviour
             return;
         }
 
-        if (nm.ConnectedClientsIds.Count != 2)
+        if ((!modeTestSolo && nm.ConnectedClientsIds.Count != 2) ||
+            (modeTestSolo && nm.ConnectedClientsIds.Count < 1))
         {
             Debug.LogError("Les deux joueurs ne sont pas connectés");
             return;
