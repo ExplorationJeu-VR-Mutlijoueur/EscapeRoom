@@ -3236,6 +3236,7 @@ MonoBehaviour:
   texteBoutonCommencerPartie: {fileID: 1486562980}
   texteRecherchePartie: {fileID: 213119889}
   nomSceneJeu: CarteNiveau
+  modeTestSolo: 1
 --- !u!4 &1118909587 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 315355283012410906, guid: 4251e74f786f37046ba3ad318e0435d8,

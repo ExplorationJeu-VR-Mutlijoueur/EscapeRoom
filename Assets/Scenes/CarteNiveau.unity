@@ -76724,8 +76724,8 @@ GameObject:
   - component: {fileID: 1243296575}
   - component: {fileID: 1243296576}
   - component: {fileID: 1243296577}
-  - component: {fileID: 1243296578}
   - component: {fileID: 1243296579}
+  - component: {fileID: 1243296578}
   m_Layer: 0
   m_Name: Systeme_Telescope
   m_TagString: Untagged
